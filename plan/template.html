@@ -138,6 +138,81 @@ details .ab{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;paddi
 .sdone.on{background:var(--ok);border-color:#15803d;color:#fff}
 .sdone.on .ic{background:#fff;border-color:#fff;color:var(--ok)}
 .sdone.on svg{opacity:1}
+.words{display:grid;gap:8px;margin:10px 0}
+.wd{display:grid;grid-template-columns:minmax(0,1fr) fit-content(54%);gap:2px 10px;width:100%;text-align:left;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer;line-height:1.5}
+.wd b{font-size:16px;color:var(--navy);overflow-wrap:anywhere}
+.wd i{font-style:normal;font-size:13px;color:var(--ink3);font-weight:500}
+.wd b{margin-right:6px}
+.wd .mn{font-size:15px;font-weight:600;color:var(--en);text-align:right}
+.wd .ex{grid-column:1/-1;font-size:14px;color:var(--ink2)}
+.rvc .mn{text-align:left;color:var(--ink)}
+.rvc .an{visibility:hidden;text-align:right}
+.rvc .an b{margin:0 0 0 6px}
+.rvc.show .an{visibility:visible}
+.rvc.show{background:#f0fdf4;border-color:#bbf7d0}
+.row2{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.pbtn{flex:1 1 150px;display:flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--navy2);background:#fff;color:var(--navy2);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;cursor:pointer}
+.pbtn svg{width:18px;height:18px;flex:0 0 auto}
+.gr .rule{margin:8px 0;padding-left:20px}
+.pat{background:#eef2ff;border:1px solid #c7d2fe;border-radius:12px;padding:10px 12px;font-weight:600;color:#1e3a8a;font-size:15px;line-height:1.7;margin:10px 0}
+.gr ul,.gr ol{line-height:1.75}
+.gr ol,#print ol{list-style-type:bengali}
+.gr h4{margin:14px 0 6px;font-size:14px;color:var(--ink2)}
+.exl{display:grid;gap:6px}
+.exl button{text-align:left;border:0;background:#f8fafc;border-radius:10px;padding:8px 12px;font-size:15px;line-height:1.6;cursor:pointer}
+.mis{display:grid;gap:4px;margin:8px 0;border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.mis div::before{display:inline-block;width:38px;font-size:12px;font-weight:700}
+.mis .no{color:#b91c1c;text-decoration:line-through;text-decoration-thickness:1px}
+.mis .no::before{content:"ভুল"}
+.mis .ya{color:#15803d;font-weight:600}
+.mis .ya::before{content:"ঠিক"}
+.gl{display:block;font-size:13px;color:var(--ink2);margin:-2px 0 4px}
+.nb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nb button{text-align:left;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:14px;cursor:pointer}
+.nb b{display:block;font-size:16px}
+.nb span{font-size:13px;color:var(--ink3)}
+.month h3+.nb{margin-top:10px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#e2e8f0;border-radius:14px;padding:4px;margin-bottom:12px}
+.tabs button{border:0;background:transparent;border-radius:11px;padding:10px;font-size:15px;font-weight:600;color:var(--ink2);cursor:pointer}
+.tabs button[aria-selected=true]{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(15,23,42,.15)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.ctl select{flex:1 1 100%;min-width:0;font:inherit;font-size:15px;border:1.5px solid #cbd5e1;border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
+.ctl .pbtn[aria-pressed=true]{background:var(--navy2);color:#fff}
+.bday{font-size:14px;font-weight:700;margin:18px 0 6px;color:var(--ink2)}
+.bw{display:grid;grid-template-columns:1fr 44px;gap:8px}
+.kn{border:2px solid #cbd5e1;border-radius:12px;background:#fff;color:#cbd5e1;cursor:pointer;display:grid;place-items:center;padding:0}
+.kn svg{width:20px;height:20px}
+.kn.on{background:var(--ok);border-color:#15803d;color:#fff}
+.hide .wd .mn,.hide .wd i,.hide .wd .ex{filter:blur(7px);user-select:none}
+.hide .wd.show .mn,.hide .wd.show i,.hide .wd.show .ex{filter:none}
+#print{display:none}
+@page{size:A4;margin:12mm 11mm}
+@media print{
+  html,body{background:#fff;overflow:visible!important}
+  body>*{display:none!important}
+  body>#print{display:block!important}
+  #print{font-size:10pt;color:#000;line-height:1.4}
+  #print h1{font-size:15pt;margin:0 0 1mm}
+  #print .tip{font-size:9pt;color:#333;margin:0 0 4mm}
+  #print section{break-inside:avoid;margin-bottom:5mm}
+  #print h2{font-size:11.5pt;margin:0 0 1.5mm}
+  #print h2 small{font-weight:500;font-size:9.5pt;color:#333}
+  #print table{width:100%;border-collapse:collapse;table-layout:fixed}
+  #print th,#print td{border:.35mm solid #555;padding:.6mm 1.6mm;text-align:left;vertical-align:middle;overflow-wrap:break-word;line-height:1.2}
+  #print th{background:#e8edf5;font-size:9pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print td b{font-size:10.5pt}
+  #print td i{display:block;font-style:normal;font-size:8.5pt;color:#333}
+  #print .c0{width:8mm;text-align:center;padding:0}
+  #print .c1{width:40mm}#print .c4{width:46mm}
+  #print .cb{width:7mm;text-align:center;font-size:8.5pt;padding:0}
+  #print .gbox{border:.35mm solid #555;border-top:0;padding:1.6mm 2mm;font-size:9.5pt}
+  #print .les{border:.35mm solid #555;border-radius:2mm;padding:3mm 4mm}
+  #print .les ul,#print .les ol{margin:1mm 0;padding-left:5mm}
+  #print .les p{margin:1mm 0}
+  #print .ln{display:block;border-bottom:.25mm dotted #555;height:7mm}
+  #print .answers{break-before:page}
+  #print .answers p{margin:0 0 1.5mm;font-size:9.5pt}
+}
 .toast{position:fixed;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:60;max-width:520px;margin:0 auto;background:var(--navy);color:#fff;border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .toast[hidden]{display:none}
 .toast button{border:0;background:var(--gold);color:#1a1300;font-weight:700;border-radius:10px;padding:9px 12px;cursor:pointer;white-space:nowrap}
@@ -169,6 +244,13 @@ details .ab{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;paddi
       <ol class="tl" id="tl"></ol>
     </section>
     <section class="panel month">
+      <h3>English-এর খাতা</h3>
+      <div class="nb">
+        <button type="button" data-book="w"><b>শব্দের খাতা</b><span id="nbw"></span></button>
+        <button type="button" data-book="g"><b>গ্রামার</b><span id="nbg"></span></button>
+      </div>
+    </section>
+    <section class="panel month">
       <h3>পুরো মাস</h3>
       <p class="sub" id="msub"></p>
       <div class="grid" id="grid"></div>
@@ -177,7 +259,9 @@ details .ab{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;paddi
 </div>
 
 <div class="sheet" id="sheet" hidden></div>
+<div class="sheet" id="book" hidden></div>
 <div class="toast" id="toast" hidden></div>
+<div id="print"></div>
 
 <script>
 const PLAN = /*PLAN*/null;
@@ -231,6 +315,15 @@ if (!STATE.steps) STATE.steps = {};
 for (const k of Object.keys(STATE.steps)) if (!k.includes(':')) {       // আগের সংস্করণের সোমবারের ধাপ
   STATE.steps[k + ':fajr'] = STATE.steps[k + ':fajr'] || STATE.steps[k]; delete STATE.steps[k];
 }
+if (!STATE.known) STATE.known = {};
+if ((STATE.v || 1) < 2) {
+  const to = {0:1, 1:1, 2:2, 3:4, 4:5};
+  for (const k of Object.keys(STATE.steps)) if (k.endsWith(':fajr')) {
+    const old = STATE.steps[k];
+    STATE.steps[k] = old.length >= 5 ? [0,1,2,3,4,5] : [...new Set(old.map(i => to[i]))].sort();
+  }
+  STATE.v = 2;
+}
 const save = () => store.set('routine-checks', STATE);
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch(e) {}
 
@@ -265,7 +358,7 @@ function render(){
     return `<li class="${x.k}${on ? ' done' : ''}">
       <button type="button" class="task" ${steps ? `data-task="${s}"` : 'disabled'}>
         <span class="time"><span>${s === 'isha' && x.live ? 'রাত ৮টা – ১০টা' : SLOTS[s]}</span><span class="pill">${esc(x.p)}</span></span>
-        <span class="tt">${esc(x.t)}</span>
+        <span class="tt">${esc(x.t)}</span>${x.gr ? `<span class="gl">গ্রামার: ${esc(x.gr.n)} · ১০টি শব্দ</span>` : ''}
         ${steps ? `<span class="th"><b>ধাপগুলো দেখুন ›</b><span>${sd ? `${bn(sd)}/${bn(steps)} ধাপ শেষ` : esc(x.g || '')}</span></span>` : ''}
       </button>
       <button type="button" class="chk${on ? ' on' : ''}" data-chk="${s}" aria-pressed="${on}" aria-label="${esc(x.t)}: সম্পন্ন">${TICK}</button>
@@ -273,6 +366,9 @@ function render(){
   }).join('');
   renderMonth();
   renderNext();
+  const all = DATES.flatMap(d => PLAN[d].fajr.w);
+  $('nbw').textContent = `${bn(all.length)}টি শব্দ, মুখস্থ ${bn(all.filter(w => STATE.known[w[0]]).length)}টি`;
+  $('nbg').textContent = `${bn(DATES.length)}টি পাঠ, অনুশীলনসহ`;
 }
 
 function renderMonth(){
@@ -297,7 +393,30 @@ function renderNext(){
 // ───── কাজের ধাপ ─────
 const synth = window.speechSynthesis;
 const isLatin = s => /^[\x00-\x7F…–—×]+$/.test(s);
+const PRN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>';
+const wordRow = w => `<button type="button" class="wd" data-say="${esc(w[0])}"><span><b>${esc(w[0])}</b><i>${esc(w[1])}</i></span><span class="mn">${esc(w[2])}</span><span class="ex">${esc(w[3])}</span></button>`;
+// ঝালাই: গতকালের ১০টি, ৩ দিন আগের ৫টি, ৭ দিন আগের ৫টি (যেগুলো মুখস্থ হয়ে গেছে, সেগুলো বাদ)
+function reviewOf(iso){
+  const take = (n, a, z) => ((PLAN[shift(iso, -n)] || {fajr:{}}).fajr.w || []).slice(a, z).filter(w => !STATE.known[w[0]]);
+  return [['গতকালের', take(1, 0, 10)], ['৩ দিন আগের', take(3, 0, 5)], ['৭ দিন আগের', take(7, 5, 10)]].filter(x => x[1].length);
+}
+function reviewBlock(iso){
+  const r = reviewOf(iso);
+  if (!r.length) return `<p>আজ প্রথম দিন, তাই পুরনো শব্দ নেই। এই ৫ মিনিটে জোরে নিজের পরিচয় বলুন:</p><ul><li>My name is …</li><li>I live in …</li><li>I am learning …</li></ul>`;
+  return `<p>অর্থ দেখে ইংরেজি শব্দটা বলুন, তারপর চাপ দিয়ে মিলিয়ে নিন।</p>` + r.map(([n, ws]) => `<h4 class="bday">${n}</h4><div class="words">${ws.map(w => `<button type="button" class="wd rvc" data-rv data-say="${esc(w[0])}"><span class="mn">${esc(w[2])}</span><span class="an"><i>${esc(w[1])}</i><b>${esc(w[0])}</b></span></button>`).join('')}</div>`).join('');
+}
+function grammarBlock(g){
+  return `<div class="gr"><ul class="rule">${g.r.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <div class="pat">${esc(g.p)}</div>
+    <h4>উদাহরণ</h4><div class="exl">${g.x.map(x => `<button type="button" data-say="${esc(x)}" data-who="A">${esc(x)}</button>`).join('')}</div>
+    <h4>সাধারণ ভুল</h4>${g.m.map(m => `<div class="mis"><div class="no">${esc(m[0])}</div><div class="ya">${esc(m[1])}</div></div>`).join('')}
+    <h4>অনুশীলন: ইংরেজিতে লিখুন</h4><ol>${g.q.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+    <details><summary>উত্তর দেখুন</summary><div class="ab"><ol>${g.a.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div></details></div>`;
+}
 function block(b){
+  if (b.rv) return reviewBlock(open.d);
+  if (b.G) return grammarBlock(PLAN[open.d].fajr.gr);
+  if (b.W) return `<div class="words">${PLAN[open.d].fajr.w.map(wordRow).join('')}</div><div class="row2"><button type="button" class="pbtn" data-print="day">${PRN}এই ১০টি প্রিন্ট</button><button type="button" class="pbtn" data-print="week">${PRN}এ সপ্তাহের সব প্রিন্ট</button></div>`;
   if (typeof b === 'string') return `<p>${esc(b)}</p>`;
   if (b.c != null) return `<pre class="code" dir="ltr">${esc(b.c)}</pre>`;
   if (b.o != null) return `<div class="out"><b>যা দেখা যাবে</b>${esc(b.o)}</div>`;
@@ -345,9 +464,9 @@ function hideSheet(){
   render();
   remember();
 }
-const closeSheet = () => { if (history.state && history.state.sheet) history.back(); else hideSheet(); };
-addEventListener('popstate', () => { if (open) hideSheet(); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && open) closeSheet(); });
+const closeSheet = () => { if (history.state && history.state.sheet) history.back(); else if (book) hideBook(); else hideSheet(); };
+addEventListener('popstate', () => { if (book) hideBook(); else if (open) hideSheet(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && (open || book)) closeSheet(); });
 
 // ───── যেখানে থেমেছেন সেখান থেকে ─────
 // ধাপের নম্বর আর তার ভেতরে কতটা এগিয়েছেন, দুটোই রাখে: অক্ষরের মাপ বা পর্দা বদলালেও ঠিক জায়গায় ফেরে
@@ -399,6 +518,63 @@ function speak(parts, rate){
 function quiet(){ if (synth) synth.cancel(); }
 if (synth) { synth.getVoices(); synth.onvoiceschanged = () => {}; }
 
+// ───── শব্দের খাতা ও গ্রামারের পাতা ─────
+const WEEKS = [...new Set(DATES.map(weekStart))];
+const inWeek = w => DATES.filter(d => weekStart(d) === w);
+const span = ds => ds.length === 1 ? dm(ds[0]) : `${dm(ds[0])} – ${dm(ds[ds.length - 1])}`;
+let book = null;                 // {tab:'w'|'g', scope, hide}
+function scopeDates(v){ return v === 'all' ? DATES : v[0] === 'd' ? [v.slice(1)] : inWeek(v.slice(1)); }
+function openBook(tab){
+  const t = today(), d = PLAN[day] ? day : PLAN[t] ? t : t > END ? END : BEGIN;
+  book = {tab, scope:'w' + weekStart(d), d, hide:false};
+  renderBook();
+  $('book').hidden = false; $('book').scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  try { history.pushState({sheet:1}, ''); } catch(e) {}
+}
+function hideBook(){ quiet(); book = null; $('book').hidden = true; $('book').innerHTML = ''; document.body.style.overflow = ''; render(); }
+function renderBook(){
+  const ds = scopeDates(book.scope), w = book.tab === 'w';
+  const opt = (v, t) => `<option value="${v}"${v === book.scope ? ' selected' : ''}>${t}</option>`;
+  const ws = ds.flatMap(d => PLAN[d].fajr.w), kn = ws.filter(x => STATE.known[x[0]]).length;
+  $('book').innerHTML = `<div class="shead"><div class="wrap"><button type="button" class="sback" data-close aria-label="রুটিনে ফিরুন">‹</button>
+      <div><div class="sday">English-এর খাতা</div><h2>${w ? `${bn(ws.length)}টি শব্দ, মুখস্থ ${bn(kn)}টি` : `${bn(ds.length)}টি গ্রামার`}</h2></div></div></div>
+    <div class="sbody wrap${book.hide ? ' hide' : ''}">
+      <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="w" aria-selected="${w}">শব্দ</button><button type="button" role="tab" data-tab="g" aria-selected="${!w}">গ্রামার</button></div>
+      <div class="ctl"><select id="scope" aria-label="কোন অংশ">${opt('d' + book.d, dm(book.d))}${WEEKS.map((x, i) => opt('w' + x, `সপ্তাহ ${bn(i + 1)} (${span(inWeek(x))})`)).join('')}${opt('all', 'পুরো মাস')}</select>
+        ${w ? `<button type="button" class="pbtn" data-hide aria-pressed="${book.hide}">${book.hide ? 'অর্থ দেখান' : 'অর্থ ঢাকুন'}</button>` : ''}
+        <button type="button" class="pbtn" data-print="book">${PRN}প্রিন্ট${w && kn ? ' (মুখস্থ বাদে)' : ''}</button></div>
+      ${w ? `<p class="hint">${book.hide ? 'শব্দ দেখে অর্থ বলুন, তারপর চাপ দিয়ে মিলান।' : 'শব্দে চাপ দিলে উচ্চারণ শোনা যাবে।'} মুখস্থ হলে পাশের ঘরে টিক দিন।</p>` : ''}
+      ${ds.map(d => `<h3 class="bday">${NAMES[weekday(d)]}, ${dm(d)}${w ? '' : ' · ' + esc(PLAN[d].fajr.gr.n)}</h3>` + (w
+        ? `<div class="words">${PLAN[d].fajr.w.map(x => `<div class="bw">${wordRow(x)}<button type="button" class="kn${STATE.known[x[0]] ? ' on' : ''}" data-known="${esc(x[0])}" aria-pressed="${!!STATE.known[x[0]]}" aria-label="${esc(x[0])}: মুখস্থ">${TICK}</button></div>`).join('')}</div>`
+        : `<section class="step"><div class="sc">${grammarBlock(PLAN[d].fajr.gr)}</div></section>`)).join('')}
+    </div>`;
+}
+function printDoc(html){
+  $('print').innerHTML = html;
+  const go = () => setTimeout(() => { try { window.print(); } catch(e) { toast('এই অ্যাপে প্রিন্ট হয় না। পেজটা Chrome-এ খুলে প্রিন্ট দিন।'); } }, 60);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
+}
+function printWords(ds, skipKnown){
+  const days = ds.map(d => [d, PLAN[d].fajr.w.filter(w => !skipKnown || !STATE.known[w[0]])]).filter(x => x[1].length);
+  if (!days.length) { toast('এই অংশের সব শব্দ মুখস্থ, মাশাআল্লাহ! প্রিন্ট করার কিছু নেই।'); return; }
+  printDoc(`<h1>শব্দের খাতা · ${span(days.map(x => x[0]))}</h1>
+    <p class="tip">অর্থের কলাম কাগজ দিয়ে ঢেকে শব্দ দেখে অর্থ বলুন। ১, ৩, ৭ আর ১৫ দিন পরে আবার পারলে পাশের ঘরে টিক দিন।</p>` +
+    days.map(([d, ws]) => { const g = PLAN[d].fajr.gr; return `<section><h2>${NAMES[weekday(d)]}, ${dm(d)} <small>· ${esc(PLAN[d].fajr.t)}</small></h2>
+      <table><thead><tr><th class="c0">#</th><th class="c1">শব্দ</th><th>উদাহরণ</th><th class="c4">অর্থ</th><th class="cb">১</th><th class="cb">৩</th><th class="cb">৭</th><th class="cb">১৫</th></tr></thead>
+      <tbody>${ws.map((w, i) => `<tr><td class="c0">${bn(i + 1)}</td><td><b>${esc(w[0])}</b><i>${esc(w[1])}</i></td><td>${esc(w[3])}</td><td>${esc(w[2])}</td><td></td><td></td><td></td><td></td></tr>`).join('')}</tbody></table>
+      <div class="gbox"><b>গ্রামার: ${esc(g.n)}</b> · ${esc(g.p)}<br>ভুল: ${esc(g.m[0][0])} → ঠিক: ${esc(g.m[0][1])}</div></section>`; }).join(''));
+}
+function printGrammar(ds){
+  printDoc(`<h1>গ্রামার · ${span(ds)}</h1><p class="tip">নিয়ম পড়ুন, তারপর দাগের উপর ইংরেজিতে লিখুন। উত্তর শেষ পাতায়।</p>` +
+    ds.map(d => { const g = PLAN[d].fajr.gr; return `<section class="les"><h2>${esc(g.n)} <small>· ${dm(d)}</small></h2>
+      <ul>${g.r.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p><b>${esc(g.p)}</b></p>
+      <p>উদাহরণ: ${g.x.map(esc).join(' · ')}</p>${g.m.map(m => `<p>ভুল: ${esc(m[0])} → ঠিক: <b>${esc(m[1])}</b></p>`).join('')}
+      <ol>${g.q.map(x => `<li>${esc(x)}<span class="ln"></span></li>`).join('')}</ol></section>`; }).join('') +
+    `<div class="answers"><h1>উত্তর</h1>${ds.map(d => { const g = PLAN[d].fajr.gr; return `<p><b>${esc(g.n)}</b> (${dm(d)}): ${g.a.map((x, i) => `${bn(i + 1)}. ${esc(x)}`).join(' &nbsp; ')}</p>`; }).join('')}</div>`);
+}
+$('book').addEventListener('change', e => { if (e.target.id === 'scope') { book.scope = e.target.value; renderBook(); $('book').scrollTop = 0; } });
+
 // ───── ক্লিক ─────
 document.addEventListener('click', e => {
   const b = e.target.closest('button, a');
@@ -412,6 +588,19 @@ document.addEventListener('click', e => {
     STATE.checks[day] = l; save(); render(); return;
   }
   if ('close' in d) return closeSheet();
+  if (d.book) return openBook(d.book);
+  if (d.tab) { book.tab = d.tab; renderBook(); $('book').scrollTop = 0; return; }
+  if ('hide' in d) { book.hide = !book.hide; const y = $('book').scrollTop; renderBook(); $('book').scrollTop = y; return; }
+  if (d.known) {
+    if (STATE.known[d.known]) delete STATE.known[d.known]; else STATE.known[d.known] = 1;
+    save(); const on = !!STATE.known[d.known]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); return;
+  }
+  if (d.print) {
+    if (d.print === 'day') return printWords([open.d]);
+    if (d.print === 'week') return printWords(inWeek(weekStart(open.d)));
+    return book.tab === 'w' ? printWords(scopeDates(book.scope), true) : printGrammar(scopeDates(book.scope));
+  }
+  if ('rv' in d || (book && book.hide && b.classList.contains('wd'))) b.classList.toggle('show');
   if (d.step != null) {
     const k = open.d + ':' + open.s, l = stepsOf(open.d, open.s).slice(), n = +d.step, i = l.indexOf(n);
     if (i >= 0) l.splice(i, 1); else l.push(n);
@@ -429,7 +618,7 @@ document.addEventListener('click', e => {
   if (d.play) return speak([{x:b.closest('[data-text]').dataset.text}], +d.play);
   if (d.talk) return speak([...b.closest('.sc').querySelectorAll('.dl button')].map(x => ({x:x.dataset.say, b:x.dataset.who === 'B'})), +d.talk * 0.95);
   if ('stop' in d) return quiet();
-  if (d.say) { if (isLatin(d.say) || d.who) speak([{x:d.say, b:d.who === 'B'}], 0.85); return; }
+  if (d.say) { if (('rv' in d || (book && book.hide)) && !b.classList.contains('show')) return; if (isLatin(d.say) || d.who) speak([{x:d.say, b:d.who === 'B'}], 0.85); return; }
 });
 $('prevw').onclick = () => { day = clampDate(shift(day, -7)); if (day < BEGIN) day = BEGIN; render(); remember(); };
 $('nextw').onclick = () => { day = clampDate(shift(day, 7)); render(); remember(); };
