@@ -73,8 +73,11 @@ main{padding:14px 16px 36px}
 .th{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink3)}
 .th b{color:var(--c);font-weight:600}
 li.done .tt{color:var(--ink3);text-decoration:line-through;text-decoration-thickness:1px}
-.chk{flex:0 0 44px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:#cbd5e1;font-size:20px;font-weight:700;cursor:pointer}
-.chk.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.chk{flex:0 0 48px;width:48px;height:48px;align-self:center;display:grid;place-items:center;padding:0;border:2.5px solid var(--c);border-radius:16px;background:#fff;color:var(--c);cursor:pointer;box-shadow:0 2px 6px rgba(15,23,42,.08);transition:background .18s,border-color .18s,color .18s,transform .18s}
+.chk svg{width:26px;height:26px;opacity:.28;transition:opacity .18s}
+.chk:active{transform:scale(.92)}
+.chk.on{background:var(--ok);border-color:#15803d;color:#fff;box-shadow:0 4px 12px rgba(22,163,74,.35)}
+.chk.on svg{opacity:1}
 .kt{--c:var(--kt)} .fs{--c:var(--fs)} .en{--c:var(--en)} .pj{--c:var(--pj)}
 
 .month h3{margin:0 0 2px;font-size:16px}
@@ -129,12 +132,16 @@ pre.code{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px 14px;o
 details{margin:10px 0}
 summary{cursor:pointer;font-weight:600;color:var(--pj);font-size:14px;padding:6px 0}
 details .ab{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:4px 12px}
-.sdone{width:100%;margin-top:10px;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:11px;font-size:15px;font-weight:600;color:var(--ink2);cursor:pointer}
-.sdone.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.sdone{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;margin-top:12px;border:2px solid var(--navy2);background:#fff;border-radius:14px;padding:9px 14px;font-size:15px;font-weight:600;color:var(--navy2);cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.sdone .ic{flex:0 0 auto;width:26px;height:26px;border:2px solid currentColor;border-radius:8px;display:grid;place-items:center}
+.sdone svg{width:17px;height:17px;opacity:0}
+.sdone.on{background:var(--ok);border-color:#15803d;color:#fff}
+.sdone.on .ic{background:#fff;border-color:#fff;color:var(--ok)}
+.sdone.on svg{opacity:1}
 .toast{position:fixed;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:60;max-width:520px;margin:0 auto;background:var(--navy);color:#fff;border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .toast[hidden]{display:none}
 .toast button{border:0;background:var(--gold);color:#1a1300;font-weight:700;border-radius:10px;padding:9px 12px;cursor:pointer;white-space:nowrap}
-@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media (prefers-reduced-motion:reduce){.bar i,.chk,.chk svg,.sdone{transition:none}}
 </style>
 </head>
 <body>
@@ -199,6 +206,8 @@ function template(wd){
 
 // ───── সাহায্যকারী ─────
 const $ = id => document.getElementById(id);
+const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.4"/></svg>';
+const stepLabel = on => `<span class="ic">${TICK}</span>${on ? 'এই ধাপ শেষ' : 'ধাপ শেষ হলে চাপুন'}`;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
 const pad = n => String(n).padStart(2, '0');
@@ -259,7 +268,7 @@ function render(){
         <span class="tt">${esc(x.t)}</span>
         ${steps ? `<span class="th"><b>ধাপগুলো দেখুন ›</b><span>${sd ? `${bn(sd)}/${bn(steps)} ধাপ শেষ` : esc(x.g || '')}</span></span>` : ''}
       </button>
-      <button type="button" class="chk${on ? ' on' : ''}" data-chk="${s}" aria-pressed="${on}" aria-label="${esc(x.t)}: সম্পন্ন">✓</button>
+      <button type="button" class="chk${on ? ' on' : ''}" data-chk="${s}" aria-pressed="${on}" aria-label="${esc(x.t)}: সম্পন্ন">${TICK}</button>
     </li>`;
   }).join('');
   renderMonth();
@@ -314,7 +323,7 @@ function renderSheet(){
       ${x.s.map((st, i) => `<section class="step${done.includes(i) ? ' done' : ''}" data-i="${i}">
         <div class="sh"><span class="sn">${bn(i + 1)}</span><span class="st">${esc(st[0])}</span><span class="sm">${bn(st[1])} মিনিট</span></div>
         <div class="sc">${st[2].map(block).join('')}</div>
-        <button type="button" class="sdone${done.includes(i) ? ' on' : ''}" data-step="${i}" aria-pressed="${done.includes(i)}">${done.includes(i) ? '✓ এই ধাপ শেষ' : 'ধাপ শেষ হলে চাপুন'}</button>
+        <button type="button" class="sdone${done.includes(i) ? ' on' : ''}" data-step="${i}" aria-pressed="${done.includes(i)}">${stepLabel(done.includes(i))}</button>
       </section>`).join('')}
     </div>`;
 }
@@ -414,7 +423,7 @@ document.addEventListener('click', e => {
     save();
     const on = l.includes(n), sec = b.closest('.step');
     sec.classList.toggle('done', on); b.classList.toggle('on', on);
-    b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ এই ধাপ শেষ' : 'ধাপ শেষ হলে চাপুন';
+    b.setAttribute('aria-pressed', on); b.innerHTML = stepLabel(on);
     remember(); return;
   }
   if (d.play) return speak([{x:b.closest('[data-text]').dataset.text}], +d.play);
