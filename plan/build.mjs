@@ -1,0 +1,44 @@
+// plan (english + kotlin + fullstack) + template → এক HTML ফাইল।  usage: node build.mjs <out.html> [আরও out…]
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { ENGLISH } from './english.mjs';
+import { KOTLIN } from './kotlin.mjs';
+import { FULLSTACK } from './fullstack.mjs';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const START = '2026-12-14', END = '2027-01-15';
+const iso = (d) => d.toISOString().slice(0, 10);
+const PLAN = {};
+const errs = [];
+for (let d = new Date(START + 'T00:00:00Z'); iso(d) <= END; d.setUTCDate(d.getUTCDate() + 1)) {
+  const k = iso(d), wd = d.getUTCDay(), cls = wd === 2 || wd === 4;
+  const K = KOTLIN[k] ?? {}, F = FULLSTACK[k] ?? {};
+  const put = (p, kk, t, extra = {}) => { if (!t) errs.push(`${k}: ${p} নেই`); return { p, k: kk, ...t, ...extra }; };
+  PLAN[k] = {
+    fajr: put('English', 'en', ENGLISH[k]),
+    zuhr: cls ? put('Full-Stack', 'fs', F.z) : put('Kotlin', 'kt', K.z),
+    asr: cls ? put('Full-Stack', 'fs', F.a) : put('Kotlin', 'kt', K.a),
+    maghrib: cls ? put('Kotlin', 'kt', K.m) : put('Android Project', 'pj', K.m),
+    isha: F.i ? put('Full-Stack লাইভ', 'fs', F.i, { live: true }) : put('Kotlin ভিডিও', 'kt', K.i),
+  };
+  for (const [s, t] of Object.entries(PLAN[k])) {
+    const want = s === 'isha' ? 120 : 60;
+    const sum = (t.s ?? []).reduce((a, x) => a + x[1], 0);
+    const live = t.live;
+    if (!live && sum !== want) errs.push(`${k} ${s}: ${sum} মিনিট, হওয়া উচিত ${want} — ${t.t}`);
+    for (const st of t.s ?? []) if (!Array.isArray(st[2]) || !st[2].length) errs.push(`${k} ${s}: খালি ধাপ ${st[0]}`);
+  }
+}
+// শোনার গল্পে শব্দ আর dictation সত্যিই আছে কি না
+for (const [k, t] of Object.entries(ENGLISH)) if (t.g === 'শোনা') {
+  const text = t.s[0][2].find((b) => b.say).say, low = text.toLowerCase();
+  for (const [w] of t.s[1][2].find((b) => b.w).w) if (!low.includes(w.toLowerCase())) errs.push(`${k}: গল্পে নেই "${w}"`);
+  const dict = t.s[2][2].find((b) => b.say).say;
+  for (const line of dict.split(/(?<=[.?!])\s+/)) if (!text.includes(line)) errs.push(`${k}: dictation গল্পে নেই "${line}"`);
+}
+if (errs.length) { console.log(errs.join('\n')); if (!process.argv.includes('--force')) process.exit(1); }
+const json = JSON.stringify(PLAN).replace(/</g, '\\u003c');
+const html = fs.readFileSync(path.join(here, 'template.html'), 'utf8').replace('/*PLAN*/null', () => json);
+for (const out of process.argv.slice(2).filter((a) => !a.startsWith('--'))) fs.writeFileSync(out, html);
+console.log('দিন', Object.keys(PLAN).length, '· কাজ', Object.keys(PLAN).length * 5, '· ধাপ', Object.values(PLAN).flatMap((x) => Object.values(x)).reduce((a, t) => a + t.s.length, 0), '·', Math.round(html.length / 1024), 'KB');
