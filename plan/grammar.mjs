@@ -1,7 +1,7 @@
 // প্রতিদিনের গ্রামার, সেদিনের লেখা থেকে
 // n নাম · r নিয়ম · p ছাঁচ · x উদাহরণ (সেদিনের লেখা/শব্দ থেকে) · m [ভুল, ঠিক] · q অনুশীলন · a উত্তর
 export const GRAMMAR = {
-  '2026-12-14': {
+  '2026-12-18': {
     n: 'বাক্যের গঠন',
     r: ['বাংলায় ক্রিয়া শেষে বসে: "আমি কোড লিখি"। ইংরেজিতে ক্রিয়া মাঝে বসে: কে, তারপর কী করে, তারপর কী।'],
     p: 'কে + ক্রিয়া + কী  →  I + write + code',
@@ -10,7 +10,7 @@ export const GRAMMAR = {
     q: ['আমি Kotlin শিখি।', 'আমি একটা ভিডিও দেখি।', 'প্রোগ্রামটা একটা নাম প্রিন্ট করে। (prints)', 'এলোমেলো শব্দ সাজান: English / read / I'],
     a: ['I learn Kotlin.', 'I watch a video.', 'The program prints a name.', 'I read English.'],
   },
-  '2026-12-15': {
+  '2026-12-19': {
     n: 'নির্দেশের বাক্য',
     r: ['কাউকে কিছু করতে বললে ক্রিয়া দিয়ে শুরু করুন, "you" লাগে না।', 'না করতে বললে শুরুতে Do not বা Don\'t।'],
     p: 'ক্রিয়া + বাকিটা  ·  Do not + ক্রিয়া + বাকিটা',
@@ -19,7 +19,7 @@ export const GRAMMAR = {
     q: ['ফাইলটা সেভ করো।', 'রংটা বদলাও।', 'এই লাইনটা মুছো না।', 'বানানটা দেখো।'],
     a: ['Save the file.', 'Change the color.', 'Do not delete this line.', 'Check the spelling.'],
   },
-  '2026-12-16': {
+  '2026-12-20': {
     n: 'am, is, are',
     r: ['বাংলায় "আমি ছাত্র" বলা যায়, ইংরেজিতে মাঝে am, is বা are লাগবেই।', 'I-এর সাথে am, একজন বা একটা হলে is, you আর অনেক হলে are।'],
     p: 'I am  ·  he / she / it is  ·  you / we / they are',
@@ -28,7 +28,7 @@ export const GRAMMAR = {
     q: ['আমি একজন শিক্ষক।', 'তিনি আমার বন্ধু।', 'তারা ক্লাসে আছে।', 'এই অ্যাপটা সহজ।', 'আমি প্রস্তুত না।'],
     a: ['I am a teacher.', 'He is my friend. (মহিলা হলে She is …)', 'They are in the class.', 'This app is easy.', 'I am not ready.'],
   },
-  '2026-12-17': {
+  '2026-12-21': {
     n: 'can, cannot',
     r: ['পারা বা অনুমতি বোঝাতে can, না পারলে cannot বা can\'t।', 'can-এর পরে ক্রিয়ার মূল রূপ বসে, s বা to বসে না।'],
     p: 'কে + can / cannot + ক্রিয়া (মূল রূপ)',
@@ -37,7 +37,7 @@ export const GRAMMAR = {
     q: ['আমি ইংরেজি পড়তে পারি।', 'আমি অ্যাপটা চালাতে পারি না।', 'তুমি এই নামটা বদলাতে পারো।', 'আমি কি একটা প্রশ্ন করতে পারি? (Can I …)'],
     a: ['I can read English.', 'I cannot run the app.', 'You can change this name.', 'Can I ask a question?'],
   },
-  '2026-12-18': {
+  '2026-12-22': {
     n: 'অতীতের কথা (past simple)',
     r: ['যা হয়ে গেছে, তার জন্য ক্রিয়ার past রূপ। বেশিরভাগে ed বসে: learn, learned।', 'কিছু ক্রিয়া পুরো বদলে যায়, এগুলো মুখস্থ করতে হয়: make–made, go–went, have–had, write–wrote, see–saw।', 'am/is-এর past was, are-এর past were।'],
     p: 'কে + past রূপ + বাকিটা',
@@ -46,7 +46,7 @@ export const GRAMMAR = {
     q: ['আমি গতকাল একটা অ্যাপ বানিয়েছি।', 'আমি ক্লাসে যোগ দিয়েছিলাম।', 'emulator-টা ধীর ছিল।', 'আমি তিনটা ভিডিও দেখেছি।'],
     a: ['I made an app yesterday.', 'I joined the class.', 'The emulator was slow.', 'I watched three videos.'],
   },
-  '2026-12-19': {
+  '2026-12-23': {
     n: 'প্রতিদিনের কাজ (present simple)',
     r: ['নিয়মিত কাজ বা সত্য কথার জন্য ক্রিয়ার সাধারণ রূপ।', 'he, she, it বা একজনের নাম হলে ক্রিয়ায় s বা es বসে।'],
     p: 'I / you / we / they work  ·  he / she / it works',
@@ -55,7 +55,7 @@ export const GRAMMAR = {
     q: ['আমি প্রতিদিন কোড লিখি।', 'সে রাতে পড়ে। (He)', 'অ্যাপটা ফোনে চলে।', 'আমরা ৮টায় ক্লাস শুরু করি।'],
     a: ['I write code every day.', 'He studies at night.', 'The app runs on the phone.', 'We start the class at eight.'],
   },
-  '2026-12-20': {
+  '2026-12-24': {
     n: 'There is, There are',
     r: ['কোথাও কিছু আছে বলতে There is (একটা) বা There are (অনেক)।', 'না থাকলে There is no বা There are no।'],
     p: 'There is + একটা জিনিস  ·  There are + অনেক জিনিস',
@@ -64,7 +64,7 @@ export const GRAMMAR = {
     q: ['পর্দায় একটা ছবি আছে।', 'তালিকায় ছয়টা দুআ আছে।', 'এই পাতায় কোনো বোতাম নেই।', 'এখানে কি কোনো সমস্যা আছে? (Is there …)'],
     a: ['There is an image on the screen.', 'There are six duas in the list.', 'There is no button on this page.', 'Is there any problem here?'],
   },
-  '2026-12-21': {
+  '2026-12-25': {
     n: 'একটা আর অনেক (singular, plural)',
     r: ['একের বেশি হলে শব্দে s বসে: tag, tags। শেষে s, x, ch, sh থাকলে es: box, boxes।', 'সংখ্যা two, three, many থাকলে s দিতেই হবে। বাংলায় "তিনটা বই" বলি, তাই s ভুলে যাই।'],
     p: 'one tag  ·  two tags  ·  many boxes',
@@ -73,7 +73,7 @@ export const GRAMMAR = {
     q: ['দুটো শিরোনাম', 'অনেক ছবি', 'তিনটা বাক্স', 'এই পাতায় পাঁচটা অনুচ্ছেদ আছে।'],
     a: ['two headings', 'many images', 'three boxes', 'There are five paragraphs on this page.'],
   },
-  '2026-12-22': {
+  '2026-12-26': {
     n: 'a, an, the',
     r: ['যেকোনো একটা বোঝাতে a। শব্দের শুরুতে স্বরধ্বনি থাকলে an: an app, an image।', 'নির্দিষ্ট জিনিস বা আগে বলা জিনিস বোঝাতে the।', 'অনেক জিনিস সাধারণভাবে বললে কিছুই লাগে না: I like books.'],
     p: 'a / an = যেকোনো একটা  ·  the = ওই নির্দিষ্টটা',
@@ -82,7 +82,7 @@ export const GRAMMAR = {
     q: ['আমার একটা ফোন আছে।', 'এটা একটা উদাহরণ।', 'সবুজ বোতামটায় চাপ দাও।', 'আমি একটা ভিডিও দেখলাম। ভিডিওটা ছোট ছিল।'],
     a: ['I have a phone.', 'This is an example.', 'Press the green button.', 'I watched a video. The video was short.'],
   },
-  '2026-12-23': {
+  '2026-12-27': {
     n: 'ভদ্রভাবে অনুরোধ',
     r: ['কাউকে কিছু করতে বলতে: Could you …?', 'নিজে কিছু করার অনুমতি চাইতে: May I …? বা Can I …?', 'সাথে please দিলে আরও ভদ্র হয়।'],
     p: 'Could you + ক্রিয়া, please?  ·  May I + ক্রিয়া?',
@@ -91,7 +91,7 @@ export const GRAMMAR = {
     q: ['আপনি কি একটু ধীরে বলবেন?', 'আমি কি আমার স্ক্রিন দেখাতে পারি?', 'আপনি কি একটা উদাহরণ দেবেন?', 'আপনি কি লিংকটা পাঠাবেন?'],
     a: ['Could you speak slowly, please?', 'May I share my screen?', 'Could you give an example, please?', 'Could you send the link, please?'],
   },
-  '2026-12-24': {
+  '2026-12-28': {
     n: 'না-বোধক বাক্য',
     r: ['am, is, are, can থাকলে তার পরেই not: is not, cannot।', 'অন্য সব ক্রিয়ায় আগে do not বসে। he, she, it হলে does not, আর ক্রিয়া থেকে s চলে যায়।'],
     p: 'is not  ·  do not + ক্রিয়া  ·  does not + ক্রিয়া (s ছাড়া)',
@@ -100,7 +100,7 @@ export const GRAMMAR = {
     q: ['আমি এই শব্দটা জানি না।', 'ফোনটা চালু নেই। (not on)', 'এই বোতামটা কাজ করে না।', 'আমার কাছে ইন্টারনেট নেই। (do not have)'],
     a: ['I do not know this word.', 'The phone is not on.', 'This button does not work.', 'I do not have internet.'],
   },
-  '2026-12-25': {
+  '2026-12-29': {
     n: 'অতীতের না আর প্রশ্ন',
     r: ['অতীতের না: did not + ক্রিয়ার মূল রূপ।', 'অতীতের প্রশ্ন: Did + কে + ক্রিয়ার মূল রূপ?', 'did থাকলে ক্রিয়া আর past হয় না, did-ই past বুঝিয়ে দেয়।'],
     p: 'I did not see  ·  Did you see?',
@@ -109,7 +109,7 @@ export const GRAMMAR = {
     q: ['আমি গতকাল পড়িনি।', 'তুমি কি ভিডিওটা দেখেছ?', 'কোডটা চলেনি।', 'তুমি কি ফাইলটা সেভ করেছিলে?'],
     a: ['I did not study yesterday.', 'Did you watch the video?', 'The code did not run.', 'Did you save the file?'],
   },
-  '2026-12-26': {
+  '2026-12-30': {
     n: 'পরপর কাজ বলা',
     r: ['কয়েকটা কাজ পরপর বলতে: First, Then, After that, Finally।', 'এক কাজের সময় আরেক কাজ বলতে When: When you type …, your browser sends …'],
     p: 'First, …  Then …  After that, …  Finally, …',
@@ -118,7 +118,7 @@ export const GRAMMAR = {
     q: ['প্রথমে আমি ভিডিও দেখি। তারপর কোড লিখি। শেষে চালাই।', 'বোতামে চাপ দিলে রং বদলায়।', 'যখন ক্লাস শেষ হয়, আমি নোট লিখি।'],
     a: ['First, I watch the video. Then I write the code. Finally, I run it.', 'When you press the button, the color changes.', 'When the class ends, I write notes.'],
   },
-  '2026-12-27': {
+  '2026-12-31': {
     n: 'কোথায় আছে (in, on, at)',
     r: ['in: ভেতরে (in the folder)। on: উপরে বা গায়ে (on the screen)। at: নির্দিষ্ট জায়গা (at the top)।', 'আরও কয়েকটা: below (নিচে), above (উপরে), next to (পাশে), between (দুটোর মাঝে)।'],
     p: 'in the box  ·  on the screen  ·  at the top',
@@ -127,7 +127,7 @@ export const GRAMMAR = {
     q: ['ফাইলটা এই ফোল্ডারে আছে।', 'মেনুটা উপরে আছে।', 'বোতামটা ছবির নিচে।', 'লেখাটা দুটো ছবির মাঝখানে।'],
     a: ['The file is in this folder.', 'The menu is at the top.', 'The button is below the image.', 'The text is between two images.'],
   },
-  '2026-12-28': {
+  '2027-01-01': {
     n: 'to + ক্রিয়া (কেন, কী করতে)',
     r: ['কোনো কাজের উদ্দেশ্য বলতে to + ক্রিয়া: I study to get a job.', 'want, need, learn, try, allow-এর পরেও to বসে: I want to learn.'],
     p: 'want / need / learn / try + to + ক্রিয়া',
@@ -136,7 +136,7 @@ export const GRAMMAR = {
     q: ['আমি একটা অ্যাপ বানাতে চাই।', 'আমার এই ভুলটা ঠিক করা দরকার।', 'আমরা রং বদলাতে CSS ব্যবহার করি।', 'আমি প্রতিদিন পড়ার চেষ্টা করি।'],
     a: ['I want to build an app.', 'I need to fix this error.', 'We use CSS to change colors.', 'I try to study every day.'],
   },
-  '2026-12-29': {
+  '2027-01-02': {
     n: 'before, after, until',
     r: ['before = আগে, after = পরে, until = যতক্ষণ না।', 'এগুলোর পরে ভবিষ্যতের কথা হলেও ক্রিয়া সাধারণ রূপে থাকে, will বসে না।'],
     p: 'Wait until it finishes.  ·  Save it before you close.',
@@ -145,7 +145,7 @@ export const GRAMMAR = {
     q: ['ডাউনলোড শেষ হওয়া পর্যন্ত অপেক্ষা করো।', 'চালানোর আগে কোডটা দেখো।', 'ক্লাসের পরে আমি ঘুমাই। (After class, …)'],
     a: ['Wait until the download finishes.', 'Check the code before you run it.', 'After class, I sleep.'],
   },
-  '2026-12-30': {
+  '2027-01-03': {
     n: 'এখন চলছে (am/is/are + ing)',
     r: ['ঠিক এই মুহূর্তে যা হচ্ছে, তার জন্য am/is/are + ক্রিয়া + ing।', 'প্রতিদিনের কাজ: I write code. এখন চলছে: I am writing code.', 'know, want, need, like, understand সাধারণত ing হয় না।'],
     p: 'I am writing  ·  It is not working  ·  Are you listening?',
@@ -154,7 +154,7 @@ export const GRAMMAR = {
     q: ['আমি এখন একটা ভিডিও দেখছি।', 'ছবিটা লোড হচ্ছে না।', 'আপনি কি শুনছেন?', 'আমরা পরীক্ষা করছি।'],
     a: ['I am watching a video now.', 'The image is not loading.', 'Are you listening?', 'We are testing.'],
   },
-  '2026-12-31': {
+  '2027-01-04': {
     n: 'because আর so',
     r: ['কারণ বলতে because: ফল আগে, কারণ পরে।', 'ফল বলতে so: কারণ আগে, ফল পরে।', 'এক বাক্যে দুটো একসাথে বসে না।'],
     p: 'ফল + because + কারণ  ·  কারণ + , so + ফল',
@@ -163,7 +163,7 @@ export const GRAMMAR = {
     q: ['আমি থেমে গেলাম কারণ আমি ক্লান্ত ছিলাম।', 'ইন্টারনেট ছিল না, তাই পাতা খুলল না।', 'আমি CSS শিখি কারণ আমি সুন্দর পাতা চাই।'],
     a: ['I stopped because I was tired.', 'There was no internet, so the page did not open.', 'I learn CSS because I want beautiful pages.'],
   },
-  '2027-01-01': {
+  '2027-01-05': {
     n: 'তুলনা করা (better, the best)',
     r: ['দুটোর তুলনা: ছোট শব্দে er + than: harder than। বড় শব্দে more + than: more useful than।', 'সবার মধ্যে সেরা: the hardest, the most useful।', 'good–better–best আর bad–worse–worst আলাদা মনে রাখুন।'],
     p: 'A is …er than B  ·  This is the …est',
@@ -172,7 +172,7 @@ export const GRAMMAR = {
     q: ['Kotlin CSS-এর চেয়ে কঠিন।', 'আজকের ক্লাসটা সবচেয়ে ভালো ছিল।', 'নতুন বোতামটা পুরনোটার চেয়ে বড়।', 'এই অ্যাপটা বেশি কাজের। (useful)'],
     a: ['Kotlin is harder than CSS.', "Today's class was the best.", 'The new button is bigger than the old one.', 'This app is more useful.'],
   },
-  '2027-01-02': {
+  '2027-01-06': {
     n: 'গল্প বলার ক্রিয়া (irregular past)',
     r: ['গল্পে যা হয়েছে, সব past-এ। সবচেয়ে বেশি লাগে এমন ক্রিয়াগুলো ed নেয় না:', 'make–made, give–gave, find–found, forget–forgot, run–ran, tell–told, say–said, think–thought, take–took।'],
     p: 'give → gave  ·  find → found  ·  run → ran',
@@ -181,7 +181,7 @@ export const GRAMMAR = {
     q: ['আমি ভুলটা খুঁজে পেয়েছি।', 'সে আমাকে লিংকটা দিয়েছে। (He)', 'আমি ফাইলটা সেভ করতে ভুলে গিয়েছিলাম।', 'স্যার বললেন, "খুব ভালো।"'],
     a: ['I found the mistake.', 'He gave me the link.', 'I forgot to save the file.', 'Sir said, "Very good."'],
   },
-  '2027-01-03': {
+  '2027-01-07': {
     n: 'each, both, all',
     r: ['each = প্রতিটি, এর পরে একটা জিনিস: each button has।', 'both = দুটোই: both buttons have। all = সবগুলো: all buttons have।'],
     p: 'Each card has  ·  Both cards have  ·  All cards have',
@@ -190,7 +190,7 @@ export const GRAMMAR = {
     q: ['প্রতিটি কার্ডে একটা বোতাম আছে।', 'দুটো পাতাই সুন্দর।', 'সব ছবি ছোট।', 'প্রতিটি শব্দ গুরুত্বপূর্ণ।'],
     a: ['Each card has a button.', 'Both pages are beautiful.', 'All the images are small.', 'Each word is important.'],
   },
-  '2027-01-04': {
+  '2027-01-08': {
     n: "must, have to, don't have to",
     r: ['must আর have to = করতেই হবে।', "don't have to = করার দরকার নেই, করলেও ক্ষতি নেই।", 'must not = একদম করা যাবে না। এই দুটো এক নয়!'],
     p: "must + ক্রিয়া  ·  don't have to + ক্রিয়া",
@@ -199,7 +199,7 @@ export const GRAMMAR = {
     q: ['তোমাকে বন্ধনীটা বন্ধ করতেই হবে।', 'আজ ক্লাসে আসার দরকার নেই।', 'এই ফাইলটা মোছা যাবে না।', 'আমাকে রাতে পড়তে হয়। (have to)'],
     a: ['You must close the bracket.', "You don't have to come to class today.", 'You must not delete this file.', 'I have to study at night.'],
   },
-  '2027-01-05': {
+  '2027-01-09': {
     n: 'should (উচিত, হওয়ার কথা)',
     r: ['পরামর্শ দিতে should: করা উচিত।', 'কী হওয়ার কথা ছিল, সেটা বলতেও should: The number should go up.', 'না হলে should not বা shouldn\'t।'],
     p: 'কে + should / should not + ক্রিয়া',
@@ -208,7 +208,7 @@ export const GRAMMAR = {
     q: ['রংটা বদলানোর কথা।', 'তোমার ভিডিওটা আবার দেখা উচিত।', 'এটা এখানে থাকা উচিত না।', 'আমাদের আগে পরিকল্পনা করা উচিত।'],
     a: ['The color should change.', 'You should watch the video again.', 'This should not be here.', 'We should plan first.'],
   },
-  '2027-01-06': {
+  '2027-01-10': {
     n: 'will আর going to (ভবিষ্যৎ)',
     r: ['এখনই নেওয়া সিদ্ধান্ত বা কথা দেওয়া: I will send it today.', 'আগে থেকে ঠিক করা পরিকল্পনা: I am going to build an app.'],
     p: 'I will + ক্রিয়া  ·  I am going to + ক্রিয়া',
@@ -217,7 +217,7 @@ export const GRAMMAR = {
     q: ['আমি কাল আপনাকে জানাব।', 'আমি একটা নতুন অ্যাপ বানাতে যাচ্ছি।', 'আমরা দুই সপ্তাহে শেষ করব।', 'এটা বেশি খরচ হবে না।'],
     a: ['I will tell you tomorrow.', 'I am going to build a new app.', 'We will finish in two weeks.', 'It will not cost much.'],
   },
-  '2027-01-07': {
+  '2027-01-11': {
     n: 'that, which, who',
     r: ['একটা জিনিস সম্পর্কে বাড়তি কথা জুড়তে: জিনিস হলে that বা which, মানুষ হলে who।', 'কেউ কী বলেছে জানাতে: The answer says that …'],
     p: 'জিনিস + that …  ·  মানুষ + who …',
@@ -226,7 +226,7 @@ export const GRAMMAR = {
     q: ['এটা সেই ফাইল যেটা আমি খুঁজছিলাম।', 'যে শিক্ষক আমাদের CSS শেখান, তিনি খুব ভালো।', 'উত্তরে বলা আছে যে এটা পুরনো।'],
     a: ['This is the file that I was looking for.', 'The teacher who teaches us CSS is very good.', 'The answer says that it is old.'],
   },
-  '2027-01-08': {
+  '2027-01-12': {
     n: 'have + ক্রিয়ার তৃতীয় রূপ',
     r: ['সময় না বলে শুধু "হয়ে গেছে, ফল এখন আছে" বোঝাতে: I have finished.', 'already (এরই মধ্যে), just (এইমাত্র), yet (এখনো, না-বোধকে) প্রায়ই সাথে আসে।', 'yesterday বা last week-এর মতো সময় থাকলে এটা নয়, past: I finished it yesterday.'],
     p: 'I have + done / made / seen  ·  He has + finished',
@@ -235,7 +235,7 @@ export const GRAMMAR = {
     q: ['আমি অ্যাপটা বানিয়ে ফেলেছি।', 'সে এখনো কোডটা দেখেনি। (He)', 'আমি এইমাত্র মেসেজটা পাঠালাম।', 'আমরা এরই মধ্যে শুরু করেছি।'],
     a: ['I have built the app.', 'He has not seen the code yet.', 'I have just sent the message.', 'We have already started.'],
   },
-  '2027-01-09': {
+  '2027-01-13': {
     n: 'how to, what to, where to',
     r: ['কীভাবে, কী আর কোথায় করব, ছোট করে বলার উপায়: how to, what to, where to + ক্রিয়া।', 'know, learn, remember, show-এর পরে খুব বেশি আসে।'],
     p: 'know how to + ক্রিয়া  ·  what to do  ·  where to look',
@@ -244,7 +244,7 @@ export const GRAMMAR = {
     q: ['আমি জানি কীভাবে একটা বোতাম বানাতে হয়।', 'কোথায় ক্লিক করব, দেখান।', 'এখন কী লিখব জানি না।', 'আমি শিখছি কীভাবে প্রশ্ন করতে হয়।'],
     a: ['I know how to make a button.', 'Show me where to click.', 'I do not know what to write now.', 'I am learning how to ask questions.'],
   },
-  '2027-01-10': {
+  '2027-01-14': {
     n: 'when আর if (সবসময় যা হয়)',
     r: ['"এটা করলে ওটা হয়", সবসময়ের নিয়ম হলে দুই অংশেই সাধারণ বর্তমান।', 'একবারের ভবিষ্যৎ হলে দ্বিতীয় অংশে will: If it fails, I will tell you.'],
     p: 'When / If + বর্তমান, বর্তমান',
@@ -253,7 +253,7 @@ export const GRAMMAR = {
     q: ['কার্ডে চাপ দিলে অর্থ দেখা যায়।', 'ইন্টারনেট না থাকলে ছবি আসে না।', 'সংখ্যা ৩৩ হলে রং সবুজ হয়।', 'এটা কাজ না করলে আমি আপনাকে জানাব।'],
     a: ['When you tap the card, you see the meaning.', 'If there is no internet, the image does not show.', 'When the number is 33, the color becomes green.', 'If it does not work, I will tell you.'],
   },
-  '2027-01-11': {
+  '2027-01-15': {
     n: 'কাজটা কে করল সেটা বাদ (passive)',
     r: ['কাজটা বড়, কে করল তা নয়, এমন হলে: be + ক্রিয়ার তৃতীয় রূপ।', 'ডকুমেন্টেশনে এটা খুব বেশি থাকে। দেখলেই খুঁজুন: is/are + …ed।'],
     p: 'is / are / was + used, shown, written, known as',
@@ -262,7 +262,7 @@ export const GRAMMAR = {
     q: ['এই অ্যাপ Kotlin দিয়ে বানানো।', 'ফাইলটা গতকাল সেভ করা হয়েছিল।', 'এখানে বাংলা ব্যবহার করা হয়।', 'ছবিটা কার্ডের ভেতরে দেখানো হয়।'],
     a: ['This app is made with Kotlin.', 'The file was saved yesterday.', 'Bangla is used here.', 'The image is shown inside the card.'],
   },
-  '2027-01-12': {
+  '2027-01-16': {
     n: 'ক্রিয়া + ing (কাজটাই যখন বিষয়)',
     r: ['কাজকে বিশেষ্য বানাতে ing: Reading is easy.', 'by, for, without, before-এর পরে ক্রিয়া এলে ing: by closing, without looking।'],
     p: '…ing + is  ·  by / for / without + …ing',
@@ -271,7 +271,7 @@ export const GRAMMAR = {
     q: ['প্রতিদিন পড়া দরকার।', 'না দেখে লিখো।', 'ছোট ছোট অ্যাপ বানিয়ে আমি শিখি। (by …ing)', 'এটা ঠিক করার জন্য ধন্যবাদ।'],
     a: ['Studying every day is important.', 'Write without looking.', 'I learn by making small apps.', 'Thank you for fixing it.'],
   },
-  '2027-01-13': {
+  '2027-01-17': {
     n: 'প্রশ্নের শব্দ (what, when, why, how)',
     r: ['প্রশ্নের শব্দ সবার আগে, তারপর do/does/did বা is/are/can, তারপর কে।', 'প্রশ্নের শব্দ নিজেই কর্তা হলে do লাগে না: What happens? Who made this?'],
     p: 'What / When / Why / How + do, does, is, can + কে + ক্রিয়া?',
@@ -280,7 +280,7 @@ export const GRAMMAR = {
     q: ['এটা কীভাবে চলে?', 'আপনি কখন শুরু করেছিলেন?', 'এই রংটা কেন বেছেছেন?', 'এটা কে বানিয়েছে?'],
     a: ['How does it run?', 'When did you start?', 'Why did you choose this color?', 'Who made this?'],
   },
-  '2027-01-14': {
+  '2027-01-18': {
     n: 'এক কথায় তিন সময়',
     r: ['ভালো প্রশ্নে তিনটা সময় একসাথে আসে:', 'এখন যা করছেন: I am trying to …', 'যা হওয়ার কথা ছিল বা হয়েছিল: I expected …, but I got …', 'এ পর্যন্ত যা চেষ্টা করেছেন: I have tried …'],
     p: 'I am trying …  ·  I expected …, but I got …  ·  I have tried …',
@@ -289,7 +289,7 @@ export const GRAMMAR = {
     q: ['আমি একটা ছবি দেখানোর চেষ্টা করছি।', 'ভেবেছিলাম ছবিটা আসবে, কিন্তু সাদা জায়গা এলো।', 'আমি ফাইলের নাম বদলে দেখেছি।'],
     a: ['I am trying to show an image.', 'I expected the image, but I got a white space.', 'I have tried changing the file name.'],
   },
-  '2027-01-15': {
+  '2027-01-19': {
     n: 'সব সময় একসাথে (ঝালাই)',
     r: ['এই মাসে পাঁচটা সময় শিখেছেন। একই কাজ পাঁচভাবে বলে দেখুন:', 'রোজ: I write. এখন: I am writing. গতকাল: I wrote. হয়ে গেছে: I have written. কাল: I will write.'],
     p: 'write · am writing · wrote · have written · will write',

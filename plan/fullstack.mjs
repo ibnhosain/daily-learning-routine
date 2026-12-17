@@ -1,4 +1,5 @@
-// Full-Stack — Creative IT "AI-Powered Frontend", মঙ্গল ও বৃহস্পতি রাত ৮–১০টা, প্রথম ক্লাস ১৭ ডিসে. ২০২৬ (বৃহস্পতি)
+// Full-Stack — Creative IT "AI-Powered Frontend", মঙ্গল ও বৃহস্পতি রাত ৮–১০টা, প্রথম ক্লাস ১৭ ডিসে. ২০২৬ (বৃহস্পতি), পড়া শুরু ১৮ ডিসে.
+// এগুলো আসল তারিখে বাঁধা: দিন বাদ গেলেও সরে না। m থাকলে মাগরিবেও Full-Stack
 // z = বাদ যোহর (আগের ক্লাসের revision), a = বাদ আসর (practice ও assignment), i = রাতের লাইভ ক্লাস
 const T = (t, g, s, u) => ({ t, g, s, ...(u ? { u } : {}) });
 const c = (code) => ({ c: code });
@@ -12,35 +13,19 @@ const live = (title, topics, ready, watch, ask) => T(`লাইভ ক্লা�
 ]);
 
 export const FULLSTACK = {
-  '2026-12-15': {
-    z: T('ক্লাসের প্রস্তুতি ১: টুল বসানো', 'প্রথম ক্লাস বৃহস্পতিবার', [
+  '2026-12-19': {
+    z: T('টুল বসানো', 'VS Code, Live Server', [
       ['VS Code', 20, ['code.visualstudio.com থেকে নামিয়ে বসান। আগে থেকে থাকলে শুধু update দিন।']],
       ['Live Server', 15, ['VS Code-এর বাম পাশে Extensions-এ যান, "Live Server" খুঁজে Install চাপুন। ফাইল save করলেই ব্রাউজারে নতুন পাতা দেখাবে।']],
       ['ফোল্ডার', 10, ['একটা ফোল্ডার বানান: frontend-course। ভেতরে প্রতি ক্লাসের জন্য আলাদা ফোল্ডার: class-01, class-02 …']],
       ['পরীক্ষা', 15, ['class-01 ফোল্ডারে index.html বানিয়ে লিখুন: আমার প্রথম পাতা। ডান ক্লিক করে Open with Live Server চাপুন।', { o: 'ব্রাউজারে লেখা দেখা যাবে' }]],
     ], [['VS Code নামান', 'https://code.visualstudio.com']]),
-    a: T('ক্লাসের প্রস্তুতি ২: AI টুল', 'ChatGPT, Claude, Cursor, Copilot', [
-      ['account খুলুন', 20, ['প্রথম ক্লাসে এগুলো নিয়েই কথা হবে। ফ্রি account খুলে রাখুন:', { li: ['chatgpt.com', 'claude.ai', 'github.com (Copilot আর কাজ রাখার জন্য)'] }, 'Cursor ক্লাসে দেখে তারপর বসালেও চলবে।']],
-      ['একই প্রশ্ন দুই জায়গায়', 25, ['ChatGPT আর Claude দুটোকেই একই প্রশ্ন করুন: "HTML কী? একজন নতুন শিক্ষার্থীকে ৫ লাইনে বোঝাও, একটা ছোট উদাহরণসহ।" কোনটা বেশি পরিষ্কার?']],
-      ['লিখুন', 15, ['দুটোর উত্তরের ২টা মিল, ২টা অমিল। ক্লাসে এই অভিজ্ঞতাটা বলতে পারবেন।']],
-    ]),
-  },
-
-  '2026-12-17': {
-    z: T('ওয়েব কীভাবে চলে', 'প্রথম ক্লাসের আগে', [
-      ['পড়ুন', 25, ['পেজের শুরুটা ইংরেজিতে পড়ুন, ছবিগুলো দেখুন। client, server, request, response, এই চারটা শব্দ খাতায় তুলুন।']],
-      ['ছবি আঁকুন', 20, ['আপনি ঠিকানা লিখে Enter চাপলেন, তারপর পাতা এলো। মাঝখানে কী কী হলো, তীর দিয়ে আঁকুন।']],
-      ['৫টা প্রশ্ন লিখুন', 15, ['ক্লাসে যা জানতে চান। যেমন: frontend শিখে কত দিনে কাজ পাওয়া যায়? AI থাকলে কোড শেখা কেন লাগবে?']],
+    a: T('ওয়েব কীভাবে চলে', 'ChatGPT আর Claude-এর সাথে', [
+      ['account খুলুন', 15, ['না থাকলে ফ্রি account খুলুন:', { li: ['chatgpt.com', 'claude.ai', 'github.com (Copilot আর কাজ রাখার জন্য)'] }]],
+      ['একই প্রশ্ন দুই জায়গায়', 15, ['ChatGPT আর Claude দুটোকেই লিখুন: "ব্রাউজারে ঠিকানা লিখে Enter চাপলে পাতা আসা পর্যন্ত কী কী হয়? একজন নতুন শিক্ষার্থীকে ৬ লাইনে বোঝাও।" কোনটা বেশি পরিষ্কার?']],
+      ['পড়ে মিলান', 15, ['MDN পেজের শুরুটা ইংরেজিতে পড়ুন। client, server, request, response, এই চারটা শব্দ খাতায় তুলুন। AI-এর উত্তরের সাথে মেলে?']],
+      ['ছবি আঁকুন', 15, ['আপনি ঠিকানা লিখে Enter চাপলেন, তারপর পাতা এলো। মাঝখানে কী কী হলো, তীর দিয়ে আঁকুন।']],
     ], [['MDN পেজ খুলুন', 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works']]),
-    a: T('নিজের হাতে index.html', 'প্রথম পাতা', [
-      ['লিখুন', 25, ['copy করবেন না, প্রতিটি অক্ষর টাইপ করুন:', c('<!DOCTYPE html>\n<html lang="bn">\n<head>\n  <meta charset="UTF-8">\n  <title>আমার পাতা</title>\n</head>\n<body>\n  <h1>আসসালামু আলাইকুম</h1>\n  <p>আমি ওয়েব পেজ বানানো শিখছি।</p>\n</body>\n</html>')]],
-      ['AI-কে জিজ্ঞাসা করুন', 20, ['পুরো কোডটা Claude বা ChatGPT-কে দিন, লিখুন: "প্রতিটি লাইন কী করে, সহজ বাংলায় বোঝাও।" উত্তর পড়ে প্রতিটি লাইনের পাশে নিজের ভাষায় নোট লিখুন।']],
-      ['ভেঙে দেখুন', 15, ['charset লাইনটা মুছে দেখুন বাংলা ঠিক থাকে কি না। </h1> মুছলে কী হয়? তারপর সব ঠিক করুন।']],
-    ]),
-    i: live('AI-Powered Frontend Introduction', 'ওয়েব, frontend ক্যারিয়ার, AI দিয়ে কাজ, ChatGPT, Claude, Cursor, Copilot',
-      ['Zoom বা Meet-এর লিংক হাতের কাছে', 'মাইক আর headphone পরীক্ষা', 'খাতায় দুপুরের ৫টা প্রশ্ন'],
-      ['frontend আর backend-এর পার্থক্য', 'Cursor আর Copilot কী করে, ChatGPT-র সাথে পার্থক্য কী', 'AI-এর কোড কেন যাচাই করতে হয়'],
-      'Could you please explain the difference between Cursor and ChatGPT?'),
   },
 
   '2026-12-22': {
@@ -54,8 +39,13 @@ export const FULLSTACK = {
       ['ছাঁচ', 15, ['ভালো prompt-এর চারটা অংশ: কী চাই, কার জন্য, কী কী থাকবে, কী থাকবে না। খাতায় লিখুন।']],
       ['নিজে লিখুন', 25, ['এই ছাঁচে "আমার দিনের রুটিনের পেজ" বানানোর prompt লিখুন। পাওয়া কোড VS Code-এ চালান। প্রতিটি ট্যাগ চিনতে পারেন?']],
     ]),
+    m: T('নিজের হাতে index.html', 'রাতের HTML ক্লাসের আগে', [
+      ['লিখুন', 25, ['copy করবেন না, প্রতিটি অক্ষর টাইপ করুন:', c('<!DOCTYPE html>\n<html lang="bn">\n<head>\n  <meta charset="UTF-8">\n  <title>আমার পাতা</title>\n</head>\n<body>\n  <h1>আসসালামু আলাইকুম</h1>\n  <p>আমি ওয়েব পেজ বানানো শিখছি।</p>\n</body>\n</html>')]],
+      ['AI-কে জিজ্ঞাসা করুন', 20, ['পুরো কোডটা Claude বা ChatGPT-কে দিন, লিখুন: "প্রতিটি লাইন কী করে, সহজ বাংলায় বোঝাও।" উত্তর পড়ে প্রতিটি লাইনের পাশে নিজের ভাষায় নোট লিখুন।']],
+      ['ভেঙে দেখুন', 15, ['charset লাইনটা মুছে দেখুন বাংলা ঠিক থাকে কি না। </h1> মুছলে কী হয়? তারপর সব ঠিক করুন।']],
+    ]),
     i: live('AI Prompting ও HTML Basics', 'HTML-এর গঠন, tag, element, attribute',
-      ['class-02 ফোল্ডার খোলা', 'কালকের HTML পড়ার নোট পাশে', 'VS Code আর Live Server চালু'],
+      ['class-02 ফোল্ডার খোলা', 'মাগরিবের পর লেখা index.html আর তার নোট পাশে', 'VS Code আর Live Server চালু'],
       ['tag আর element-এর পার্থক্য', 'attribute কোথায় বসে', '<head>-এ কী থাকে, <body>-তে কী'],
       'What is the difference between a tag and an element?'),
   },
@@ -89,7 +79,7 @@ export const FULLSTACK = {
       ['ভর্তি ফর্ম', 25, ['শিক্ষার্থীর নাম, শ্রেণি (select), অভিভাবকের মোবাইল, "আবেদন করুন" বোতাম। সব ঘরে label।', { ans: ['<label for="cls">শ্রেণি</label>\n<select id="cls">\n  <option>প্রথম</option>\n  <option>দ্বিতীয়</option>\n</select>'] }]],
     ]),
     i: live('CSS Fundamentals', 'selector, রং, মাপের একক, লেখার ধরন, box model',
-      ['কাল সকালের CSS পড়ার নোট', 'madrasa ফোল্ডারে style.css তৈরি'],
+      ['মাদরাসার পেজে কোথায় কোন রং চান, তার তালিকা', 'madrasa ফোল্ডারে style.css তৈরি'],
       ['class আর id selector-এর পার্থক্য', 'px, rem আর % কখন কোনটা', 'margin আর padding-এর পার্থক্য'],
       'When should I use rem instead of px?'),
   },
@@ -177,5 +167,23 @@ export const FULLSTACK = {
       ['VS Code-এ "Tailwind CSS IntelliSense" extension', 'নিজের style.css-এর একটা কার্ডের CSS পাশে'],
       ['utility class মানে কী', 'p-4 মানে কত px', 'নিজের CSS-এর বদলে কখন Tailwind ভালো'],
       'When is Tailwind better than writing my own CSS?'),
+  },
+
+  '2027-01-19': {
+    z: T('১৪ জানুয়ারির ক্লাস ঝালাই', 'Tailwind CSS Fundamentals', [
+      ['class চিনুন', 25, ['প্রতিটি class কোন CSS-এর কাজ করে, খাতায় লিখুন।', c('<div class="p-4 mt-6 rounded-xl bg-white text-gray-800 flex gap-4">'), { ans: ['p-4: padding 1rem (১৬px)', 'mt-6: margin-top 1.5rem (২৪px)', 'rounded-xl: কোণা গোল, 0.75rem', 'bg-white, text-gray-800: পেছনের রং আর লেখার রং', 'flex, gap-4: display flex, মাঝে 1rem ফাঁকা'] }]],
+      ['মাপের হিসাব', 10, ['১ মানে 0.25rem, অর্থাৎ ৪px। তাহলে p-2, p-6 আর p-10 কত px?', { ans: ['p-2: ৮px', 'p-6: ২৪px', 'p-10: ৪০px'] }]],
+      ['নিজের কার্ড', 25, ['মাদরাসার পেজের .card-এর CSS পাশে রেখে একই কার্ড Tailwind class দিয়ে লিখুন। কোনটা ছোট হলো, কোনটা পড়তে সহজ?']],
+    ]),
+    a: T('Tailwind দিয়ে কার্ডের সারি', 'Tailwind Play', [
+      ['খুলুন', 5, ['Tailwind Play ব্রাউজারেই চলে, কিছু বসাতে হয় না। বামে কোড, ডানে ফল।']],
+      ['লিখুন', 30, ['ফোনে এক কলাম, বড় পর্দায় তিন কলাম:', c('<div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-6">\n  <div class="rounded-xl bg-white p-5 shadow">\n    <h3 class="text-lg font-bold">অভিজ্ঞ উস্তাদ</h3>\n    <p class="mt-2 text-gray-600">যত্ন নিয়ে পড়ান।</p>\n  </div>\n  <!-- আরও দুটো কার্ড নিজে লিখুন -->\n</div>')]],
+      ['md: মানে কী', 10, ['ডানের অংশটা ছোট-বড় করুন। কোন চওড়ায় তিন কলাম হয়?', { ans: ['md: মানে ৭৬৮px বা তার বেশি চওড়া পর্দায়।'] }]],
+      ['নিজের রং', 15, ['bg-white আর text-gray-600 বদলে মাদরাসার রং দিন, যেমন bg-teal-700 আর text-white। hover:shadow-lg-ও যোগ করে দেখুন।']],
+    ], [['Tailwind Play খুলুন', 'https://play.tailwindcss.com']]),
+    i: live('AI UI/UX ও Tailwind', 'AI দিয়ে UI বানানো, layout পরিকল্পনা, responsive UI, নিজের মতো বদলানো',
+      ['Tailwind Play খোলা', 'যে পেজটা বানাতে চান, খাতায় তার আঁকা ছবি'],
+      ['AI-কে layout বোঝাতে কী কী বলতে হয়', 'AI-এর বানানো UI-তে কী কী যাচাই করতে হয়', 'বানানো UI নিজের রঙে বদলাবেন কীভাবে'],
+      'How can I describe a layout clearly to an AI tool?'),
   },
 };

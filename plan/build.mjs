@@ -7,19 +7,21 @@ import { KOTLIN } from './kotlin.mjs';
 import { FULLSTACK } from './fullstack.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const START = '2026-12-14', END = '2027-01-15';
+const START = '2026-12-18', END = '2027-01-19';
 const iso = (d) => d.toISOString().slice(0, 10);
 const PLAN = {};
 const errs = [];
+for (const [n, o] of Object.entries({ ENGLISH, KOTLIN, FULLSTACK })) for (const k of Object.keys(o)) if (k < START || k > END) errs.push(`${n}: ${k} মাসের বাইরে`);
+for (const [k, F] of Object.entries(FULLSTACK)) for (const s of 'zami') if (F[s] && KOTLIN[k]?.[s]) errs.push(`${k} ${s}: Kotlin আর Full-Stack দুটোই আছে`);
 for (let d = new Date(START + 'T00:00:00Z'); iso(d) <= END; d.setUTCDate(d.getUTCDate() + 1)) {
-  const k = iso(d), wd = d.getUTCDay(), cls = wd === 2 || wd === 4;
+  const k = iso(d);
   const K = KOTLIN[k] ?? {}, F = FULLSTACK[k] ?? {};
   const put = (p, kk, t, extra = {}) => { if (!t) errs.push(`${k}: ${p} নেই`); return { p, k: kk, ...t, ...extra }; };
   PLAN[k] = {
     fajr: put('English', 'en', ENGLISH[k]),
-    zuhr: cls ? put('Full-Stack', 'fs', F.z) : put('Kotlin', 'kt', K.z),
-    asr: cls ? put('Full-Stack', 'fs', F.a) : put('Kotlin', 'kt', K.a),
-    maghrib: cls ? put('Kotlin', 'kt', K.m) : put('Android Project', 'pj', K.m),
+    zuhr: F.z ? put('Full-Stack', 'fs', F.z) : put('Kotlin', 'kt', K.z),
+    asr: F.a ? put('Full-Stack', 'fs', F.a) : put('Kotlin', 'kt', K.a),
+    maghrib: F.m ? put('Full-Stack', 'fs', F.m) : F.i ? put('Kotlin', 'kt', K.m) : put(K.z ? 'Android Project' : 'Kotlin', K.z ? 'pj' : 'kt', K.m),
     isha: F.i ? put('Full-Stack লাইভ', 'fs', F.i, { live: true }) : put('Kotlin ভিডিও', 'kt', K.i),
   };
   for (const [s, t] of Object.entries(PLAN[k])) {
