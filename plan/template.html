@@ -17,7 +17,7 @@
   --ink:#0f172a; --ink2:#475569; --ink3:#64748b;
   --bg:#f4f6fa; --card:#ffffff; --line:#e6eaf2;
   --kt:#6d28d9; --fs:#0f766e; --en:#b45309; --pj:#1d4ed8;
-  --ok:#16a34a;
+  --ok:#16a34a; --live:#dc2626;
   --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);
   color-scheme:light;
 }
@@ -40,35 +40,16 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .wnav button:disabled{opacity:.35;cursor:default}
 .wnav .lab{font-size:14px;font-weight:700;text-align:center;line-height:1.4}
 .wnav .lab small{display:block;font-weight:500;color:var(--ink3);font-size:12px}
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:0 16px}
-.dbtn{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px 2px 7px;text-align:center;cursor:pointer;color:var(--ink2);box-shadow:var(--shadow);min-width:0}
-.dbtn small{display:block;font-size:11px;color:var(--ink3)}
-.dbtn strong{display:block;font-size:17px;font-weight:700;line-height:1.35}
-.dbtn .dot{display:block;width:6px;height:6px;border-radius:50%;margin:3px auto 0;background:transparent}
-.dbtn.cls .dot{background:var(--fs)}
-.dbtn.full .dot{background:var(--ok)}
-.dbtn.today strong{color:var(--en)}
-.dbtn.on{background:var(--navy);border-color:var(--navy);color:#fff}
-.dbtn.on small{color:#cbd5e1}
-.dbtn.on.today strong{color:#f3d675}
-.dbtn.on.cls .dot{background:var(--gold)}
 
 main{padding:14px 16px 36px}
 .panel{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:18px 16px 14px;border:1px solid var(--line);margin-bottom:14px}
 .phead{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .phead h2{margin:0;font-size:19px;font-weight:700}
-.badge{font-size:11px;font-weight:600;color:var(--fs);background:#ccfbf1;padding:4px 10px;border-radius:999px;white-space:nowrap}
 .prog{margin:10px 0 14px}
 .prog .txt{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-bottom:6px}
 .dno{margin:2px 0 0;font-size:13px;color:var(--ink3);font-weight:500}
 .note{margin:12px 0 2px;background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:11px 13px;font-size:14px;line-height:1.65;color:#713f12}
 .note button{display:block;margin-top:8px;border:1.5px solid #d97706;background:#fff;color:#92400e;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;text-align:left}
-.bk{display:inline-block;font-size:11px;font-weight:600;color:#92400e;background:#fef3c7;border-radius:999px;padding:2px 9px;margin:5px 0 0}
-.sep{font-size:13px;font-weight:700;color:var(--ink2);margin:18px 0 10px}
-.tl li.sep{display:block}
-.off .chk{opacity:.45}
-.dbtn.miss .dot{background:#dc2626}
-.cell.miss{background:#fee2e2;color:#991b1b}
 .bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--ok));border-radius:999px;transition:width .3s}
 .tl{margin:0;padding:0;list-style:none}
@@ -91,13 +72,14 @@ li.done .tt{color:var(--ink3);text-decoration:line-through;text-decoration-thick
 
 .month h3{margin:0 0 2px;font-size:16px}
 .month .sub{font-size:12px;color:var(--ink3);margin:0 0 12px}
-.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 .grid span{font-size:11px;color:var(--ink3);text-align:center}
-.cell{border:0;height:38px;border-radius:10px;background:#f1f5f9;font-weight:600;font-size:13px;color:var(--ink2);cursor:pointer;padding:0}
+.cell{border:0;height:40px;border-radius:10px;background:#f1f5f9;font-weight:600;font-size:13px;color:var(--ink2);cursor:pointer;padding:0}
 .cell.part{background:#fde68a;color:#422006}
 .cell.full{background:var(--ok);color:#fff}
-.cell.today{box-shadow:inset 0 0 0 2px var(--navy)}
-.cell:disabled{background:transparent;color:#cbd5e1;cursor:default}
+.cell.now{box-shadow:inset 0 0 0 2.5px var(--navy)}
+.cell.on{outline:3px solid var(--gold);outline-offset:1px}
+.cell:disabled{background:transparent;color:#94a3b8;box-shadow:inset 0 0 0 1px #e2e8f0;cursor:default}
 
 .sheet{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
 .sheet[hidden]{display:none}
@@ -232,20 +214,19 @@ details .ab{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;paddi
 
 <header class="hero"><div class="wrap">
   <h1>দৈনিক শেখার রুটিন</h1>
-  <p>নামাজের পর নির্ধারিত সময় · প্রতিদিন ৬ ঘণ্টা</p>
+  <p>প্রতিদিন ৫ ঘণ্টা · ৫টা কাজই শেষ হলে পরের দিন আসে</p>
   <div class="next" id="next"></div>
 </div></header>
 
 <div class="wrap">
-  <div class="wnav">
-    <button type="button" id="prevw" aria-label="আগের সপ্তাহ">‹</button>
-    <div class="lab" id="wlab"></div>
-    <button type="button" id="nextw" aria-label="পরের সপ্তাহ">›</button>
+  <div class="wnav" id="top">
+    <button type="button" id="prevd" aria-label="আগের দিন">‹</button>
+    <div class="lab" id="dlab"></div>
+    <button type="button" id="nextd" aria-label="পরের দিন">›</button>
   </div>
-  <nav class="days" id="days" aria-label="দিন বাছাই"></nav>
   <main>
     <section class="panel">
-      <div class="phead"><div><h2 id="title"></h2><p class="dno" id="dno"></p></div><span class="badge" id="badge" hidden>রাত ৮টায় লাইভ ক্লাস</span></div>
+      <div class="phead"><div><h2 id="title"></h2><p class="dno" id="dno"></p></div></div>
       <div class="note" id="note" hidden></div>
       <div class="prog">
         <div class="txt"><span id="ptxt"></span><span id="ppct"></span></div>
@@ -261,7 +242,7 @@ details .ab{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;paddi
       </div>
     </section>
     <section class="panel month">
-      <h3>পুরো মাস</h3>
+      <h3>সব দিন</h3>
       <p class="sub" id="msub"></p>
       <div class="grid" id="grid"></div>
     </section>
@@ -276,26 +257,12 @@ details .ab{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;paddi
 <script>
 const PLAN = /*PLAN*/null;
 
-// ───── সময়সূচি: নামাজ ধরে পাঁচটা ভাগ ─────
-const SLOTS = {fajr:"বাদ ফজর · ১ ঘণ্টা", zuhr:"বাদ যোহর · ১ ঘণ্টা", asr:"বাদ আসর · ১ ঘণ্টা", maghrib:"বাদ মাগরিব · ১ ঘণ্টা", isha:"বাদ এশা · ২ ঘণ্টা"};
-const ORDER = ["fajr","zuhr","asr","maghrib","isha"];
-const NAMES = ["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
-const SHORT = ["রবি","সোম","মঙ্গল","বুধ","বৃহঃ","শুক্র","শনি"];
-const MONTHS = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
-const ENG = {6:"Listening ও নতুন ১০টি শব্দ",0:"Speaking: নিজের কোড ইংরেজিতে ব্যাখ্যা",1:"Reading: একটি documentation page",2:"Writing: commit message ও README",3:"Daily conversation practice",4:"Technical English",5:"Speaking ও সপ্তাহের সারসংক্ষেপ"};
-const DATES = Object.keys(PLAN).sort();                    // পরিকল্পনার দিনগুলো, ১ম দিন থেকে
-const BEGIN = DATES[0], END = DATES[DATES.length - 1];
-
-// বিস্তারিত ধাপ লেখা নেই এমন দিনে আগের সাপ্তাহিক ছক
-function template(wd){
-  const cls = wd === 2 || wd === 4;
-  const x = {fajr:{p:"English",k:"en",t:ENG[wd]}};
-  x.zuhr = cls ? {p:"Full-Stack",k:"fs",t:"আগের ক্লাসের revision"} : {p:"Kotlin",k:"kt",t:"আগের দিনের ভিডিওর revision ও exercise"};
-  x.asr = cls ? {p:"Full-Stack",k:"fs",t:"Practice ও assignment"} : {p:"Kotlin",k:"kt",t:"নিজে হাতে লিখে coding practice"};
-  x.maghrib = cls ? {p:"Kotlin",k:"kt",t:"ভিডিওর হাতে-কলমে practice"} : {p:"Android Project",k:"pj",t:"নির্ধারিত feature বানানো"};
-  x.isha = cls ? {p:"Full-Stack লাইভ ক্লাস",k:"fs",t:"লাইভ ক্লাসে যোগ দিন",live:true} : {p:"Kotlin ভিডিও",k:"kt",t:"pause করে সঙ্গে সঙ্গে code-along"};
-  return x;
-}
+// ───── রুটিন: ১ম দিন, ২য় দিন… প্রতিদিন ৫টা কাজ, প্রতিটি ১ ঘণ্টা ─────
+// কোনো তারিখ নেই। একটা দিনের ৫টা কাজই শেষ না হলে পরের দিন আসে না; শেষ হলেই পরের দিন খোলে।
+const DAYS = PLAN.days, N = DAYS.length;
+const TASK = {};                                            // কাজের নাম → {x, d: কোন দিন, h: কোন ঘণ্টা}
+DAYS.forEach((ts, d) => ts.forEach((x, h) => { TASK[x.id] = {x, d, h}; }));
+const ENGS = DAYS.flat().filter(x => x.k === 'en');         // English পাঠ, ১ম দিন থেকে
 
 // ───── সাহায্যকারী ─────
 const $ = id => document.getElementById(id);
@@ -303,19 +270,6 @@ const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const stepLabel = on => `<span class="ic">${TICK}</span>${on ? 'এই ধাপ শেষ' : 'ধাপ শেষ হলে চাপুন'}`;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
-const pad = n => String(n).padStart(2, '0');
-const key = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-const parse = iso => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
-const shift = (iso, n) => { const d = parse(iso); d.setDate(d.getDate() + n); return key(d); };
-const weekday = iso => parse(iso).getDay();
-const LAST = shift(BEGIN, 181);                            // ২৬ সপ্তাহ
-const weekStart = iso => shift(BEGIN, Math.floor(Math.round((parse(iso) - parse(BEGIN)) / 864e5) / 7) * 7);   // সপ্তাহ ১ম দিনের বার থেকে
-const dm = iso => { const d = parse(iso); return `${bn(d.getDate())} ${MONTHS[d.getMonth()]}`; };
-const NIGHT = 3 * 36e5;                                     // রাত ৩টা পর্যন্ত আগের দিন ধরা হয়
-const today = () => key(new Date(Date.now() - NIGHT));
-const base = iso => PLAN[iso] || template(weekday(iso));    // সেই তারিখের মূল লেখা
-const clampDate = iso => iso < BEGIN ? BEGIN : iso > LAST ? LAST : iso;
-const now_ = () => clampDate(today());
 const ord = n => bn(n) + (n === 1 || n === 5 || n === 7 || n === 8 || n === 9 || n === 10 ? 'ম' : n === 2 || n === 3 ? 'য়' : n === 4 ? 'র্থ' : n === 6 ? 'ষ্ঠ' : 'তম');
 
 // ───── অগ্রগতি: এই ডিভাইসে জমা থাকে ─────
@@ -323,197 +277,99 @@ const store = {
   get(k){ try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(e) { return null; } },
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} }
 };
-try { localStorage.removeItem('routine-checks'); localStorage.removeItem('routine-place'); } catch(e) {}   // ১৮ ডিসেম্বরের আগের সব টিক বাদ
-// log: কোন দিনে কোন কাজে টিক · act: কোন দিনে কোন কাজের ধাপ · shown: সে দিনের পাতায় যা ছিল · from: তারিখমতো শুরু
-const STATE = Object.assign({log:{}, act:{}, shown:{}, steps:{}, known:{}, from:null}, store.get('routine-2') || {});
-const save = () => store.set('routine-2', STATE);
+try { localStorage.removeItem('routine-checks'); localStorage.removeItem('routine-place'); } catch(e) {}
+// আগের (তারিখ ধরে) রুটিনে দেওয়া টিক আর ধাপ নতুন রুটিনের একই কাজে আনা, একবারই
+(function migrate(){
+  if (store.get('routine-3')) return;
+  const old = store.get('routine-2');
+  if (!old) return;
+  const ticked = new Set();
+  for (const d in old.log || {}) for (const id of old.log[d]) ticked.add(id);
+  const S = {done:{}, steps:{}, known:old.known || {}};
+  for (const x of DAYS.flat()) {
+    const st = (old.steps || {})[x.o] || [];
+    const mine = x.sm ? x.sm.map((j, i) => st.includes(j) ? i : -1).filter(i => i >= 0) : st.filter(i => i < x.s.length);
+    if (mine.length) S.steps[x.id] = mine;
+    if (ticked.has(x.o) || mine.length === x.s.length) S.done[x.id] = 1;
+  }
+  store.set('routine-3', S);
+  const p = store.get('routine-2-place');
+  const x = p && p.id && DAYS.flat().find(t => t.o === p.id && (!t.sm || p.i < 0 || t.sm.includes(p.i)));
+  if (x) store.set('routine-3-place', {id:x.id, i:x.sm && p.i >= 0 ? x.sm.indexOf(p.i) : p.i, f:p.f || 0});
+})();
+// done: কোন কাজে টিক · steps: কোন কাজের কোন ধাপ শেষ · known: মুখস্থ শব্দ
+const STATE = Object.assign({done:{}, steps:{}, known:{}}, store.get('routine-3') || {});
+const save = () => store.set('routine-3', STATE);
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch(e) {}
 
-// ───── কোন দিনে কী পড়া ─────
-// কাজের নাম "তারিখ:ভাগ" (মূল লেখার তারিখ), লেখা না থাকা দিনের ছকে শেষে ":t"।
-// নিয়ম ১: কোনো দিন একটিও টিক না পড়লে সে দিনের পড়া পরের দিনে যায়, নতুন পড়া আসে না।
-// নিয়ম ২: Full-Stack (Creative IT) ক্লাসের তারিখে বাঁধা। তাই ক্লাসের দিনে সে দিনেরটা আসবেই, বাদ পড়া আগেরটাও সাথে আসে।
-const cut = id => id.split(':');
+const done = id => !!STATE.done[id];
 const stepsOf = id => STATE.steps[id] || [];
-const kOf = d => ORDER.slice(1).filter(s => PLAN[d][s].k !== 'fs').map(s => d + ':' + s);
-const fsOf = d => ORDER.slice(1).filter(s => base(d)[s].k === 'fs').map(s => d + ':' + s + (PLAN[d] ? '' : ':t'));
-const FULL = DATES.filter(d => kOf(d).some(x => x.endsWith(':isha')));      // ভিডিওর দিন: ক্লাসহীন দিনে বসে
-const PART = DATES.filter(d => kOf(d).length && !FULL.includes(d));          // ১ ঘণ্টার practice: ক্লাসের দিনে বসে
-// ক্লাসের দিন পার হলে লাইভ ক্লাসের জায়গায় রেকর্ডিং দেখা
-function missedClass(x){
-  if (!x.s) return Object.assign({}, x, {live:false, p:'Full-Stack', t:'মিস হওয়া ক্লাসের রেকর্ডিং বা নোট'});
-  const s = x.s.map(a => a.slice());
-  s[0] = ['রেকর্ডিং বা নোট খুঁজুন', 10, ['Creative IT-র পেজে বা ক্লাসের গ্রুপে এই ক্লাসের রেকর্ডিং আছে কি না দেখুন। না থাকলে একজন সহপাঠীর নোট চেয়ে নিন।']];
-  s[1] = ['দেখুন আর লিখুন', 100, x.s[1][2].map(b => typeof b === 'string' ? b.replace('আজকের বিষয়', 'ক্লাসের বিষয়') : b)];
-  s[2] = ['না বোঝা প্রশ্ন', 5, ['যেটা পরিষ্কার হয়নি, পরের ক্লাসে জিজ্ঞাসা করুন। যেমন:', x.s[2][2][1]]];
-  s[3] = ['শেষ ৫ মিনিট', 5, ['ক্লাসের ৩টা মূল কথা না দেখে লিখুন। assignment থাকলে তার শেষ তারিখ জেনে নিন।']];
-  return Object.assign({}, x, {live:false, p:'Full-Stack', t:x.t.replace('লাইভ ক্লাস', 'মিস হওয়া ক্লাস'), g:'রেকর্ডিং', s});
-}
-function task(id, on){
-  const [d, s, t] = cut(id), x = (t ? template(weekday(d)) : PLAN[d] || {})[s];
-  return x && x.live && on > d ? missedClass(x) : x;
-}
-let SCHED = {}, EDAY = {}, TICKED = {}, LASTPLAN = END;
-function build(){
-  const now = now_(), seen = {};
-  SCHED = {}; EDAY = {}; TICKED = {}; LASTPLAN = END;
-  for (const m of [STATE.log, STATE.act]) for (const d in m) for (const id of m[d]) if (!seen[id] || d < seen[id]) seen[id] = d;
-  for (const d in STATE.log) for (const id of STATE.log[d]) TICKED[id] = d;
-  const hit = (g, d) => g.some(id => seen[id] && seen[id] <= d);
-  const from = STATE.from || BEGIN, left = a => a.filter(d => d >= from);
-  let E = left(DATES), F = left(FULL), P = left(PART), flex = null, fs = [], prev = [];
-  for (let d = BEGIN; d <= LAST; d = shift(d, 1)) {
-    const mine = fsOf(d), live = !!base(d).isha.live, kept = STATE.shown[d] && STATE.shown[d].filter(id => task(id, d));
-    const active = !!((STATE.log[d] || []).length || (STATE.act[d] || []).length);
-    if (d < from) { SCHED[d] = {ids: kept || ORDER.map(s => d + ':' + s + (PLAN[d] ? '' : ':t')), back: new Set(), miss: !active, dropped: true}; prev = []; continue; }
-    let f, groups;
-    if (kept && kept.length) {
-      f = kept.filter(id => task(id, d).k !== 'fs');
-      const g = {}; for (const id of kept) if (!f.includes(id)) (g[cut(id)[0]] = g[cut(id)[0]] || []).push(id);
-      groups = Object.values(g);
-    } else {
-      if (flex) f = flex;
-      else {
-        f = [E.length ? E[0] + ':fajr' : d + ':fajr:t'];
-        if (live) {
-          if (mine.some(id => cut(id)[1] === 'maghrib')) {}
-          else if (P.length) { if (!F.length || P[0] < F[0]) f.push(...kOf(P[0])); }
-          else if (!F.length) f.push(d + ':maghrib:t');
-        } else f.push(...(F.length ? kOf(F[0]) : ORDER.slice(1).map(s => d + ':' + s + ':t')));
-      }
-      groups = mine.length ? [...fs, mine] : fs.slice();
-    }
-    const ids = [...f, ...groups.flat()], back = new Set(ids.filter(id => prev.includes(id)));
-    const miss = d < now && !active, rest = fs.filter(g => !groups.some(h => h[0] === g[0]));
-    if (miss) { flex = f; fs = [...rest, ...groups]; }
-    else {
-      // আগের দিন থেকে আসা পড়ার একটিও না ধরলে সেটা আবার পরের দিনে যায়
-      if (d < now && f.some(id => back.has(id)) && !hit(f, d)) flex = f;
-      else {
-        flex = null;
-        for (const id of f) { const [r, s, t] = cut(id); if (t) continue; if (s === 'fajr') E = E.filter(x => x !== r); else { F = F.filter(x => x !== r); P = P.filter(x => x !== r); } }
-      }
-      fs = [...rest, ...groups].filter(g => d < now && !hit(g, d));
-    }
-    for (const id of ids) { const [r, s, t] = cut(id); if (!t) { if (s === 'fajr') EDAY[r] = d; if (d > LASTPLAN) LASTPLAN = d; } }
-    SCHED[d] = {ids, back, miss}; prev = ids;
-  }
-}
-const dayOf = src => EDAY[src] || src;                       // কোন লেখা এখন কোন তারিখে
-const numOf = src => DATES.indexOf(src) + 1;
-const engOf = d => { const id = SCHED[d].ids.find(x => /:fajr$/.test(x)); return id && cut(id)[0]; };
-const done = id => !!TICKED[id];
-const doneCount = d => SCHED[d].ids.filter(done).length;
-const isFull = d => !SCHED[d].miss && doneCount(d) === SCHED[d].ids.length;
+const doneCount = d => DAYS[d].filter(x => done(x.id)).length;
+const isFull = d => doneCount(d) === DAYS[d].length;
+// এখন যে দিন চলছে: প্রথম যে দিনে একটা কাজও বাকি আছে। সব দিন শেষ হলে N।
+const cur = () => { for (let d = 0; d < N; d++) if (!isFull(d)) return d; return N; };
 
-let unlock = null;                                           // "সেদিন পড়েছিলাম" চাপা দিন
-// পাতায় চাপ পড়লে কোন দিনের হিসাবে যাবে: আগামীর কাজ আজকের হিসাবে, সরে যাওয়া কাজ যেদিনে গেছে সেদিনে
-function holder(id, page){
-  const n = now_();
-  if (page > n) return n;
-  if (!SCHED[page].miss || SCHED[page].dropped || unlock === page) return page;
-  for (let d = n; d > page; d = shift(d, -1)) if (!SCHED[d].miss && SCHED[d].ids.includes(id)) return d;
-  return page;
-}
-function mark(kind, id, on, page){
-  if (on) {
-    const d = holder(id, page), l = STATE[kind][d] = STATE[kind][d] || [];
-    if (!STATE.shown[d]) STATE.shown[d] = SCHED[d].ids.slice();
-    if (!l.includes(id)) l.push(id);
-  } else for (const d of Object.keys(STATE[kind])) {
-    STATE[kind][d] = STATE[kind][d].filter(x => x !== id);
-    if (!STATE[kind][d].length) delete STATE[kind][d];
-    if (!STATE.log[d] && !STATE.act[d]) delete STATE.shown[d];
-  }
-  save(); build();
-}
-build();
-
-let day = now_();
-let open = null;                 // {id, d, s, on} — খোলা কাজ: মূল তারিখ, ভাগ, যে দিনের পাতা থেকে খোলা
+let view = Math.min(cur(), N - 1);   // পাতায় যে দিন দেখা হচ্ছে
+let open = null;                     // {id, x, d, h}: খোলা কাজ
 
 // ───── দিনের পাতা ─────
-function layout(d){
-  const at = {}, rest = [], rank = id => task(id, d).k !== 'fs' ? 1 : cut(id)[0] === d ? 0 : 2;
-  for (const id of SCHED[d].ids.slice().sort((a, b) => rank(a) - rank(b))) { const s = cut(id)[1]; if (at[s]) rest.push(id); else at[s] = id; }
-  return {main: ORDER.map(s => at[s]).filter(Boolean), rest};
-}
-function row(id, extra){
-  const S = SCHED[day], x = task(id, day), [src, s] = cut(id), on = done(id), steps = x.s ? x.s.length : 0, sd = stepsOf(id).length;
-  const tag = !S.back.has(id) ? '' : x.k === 'fs' ? `${dm(src)}-এর` : S.back.size < S.ids.length ? 'আগের দিনের' : '';
+function row(x, h){
+  const on = done(x.id), steps = x.s.length, sd = stepsOf(x.id).length;
   return `<li class="${x.k}${on ? ' done' : ''}">
-      <button type="button" class="task" ${steps ? `data-task="${id}"` : 'disabled'}>
-        <span class="time"><span>${extra ? `সুবিধামতো সময়ে · ${s === 'isha' ? '২' : '১'} ঘণ্টা` : s === 'isha' && x.live ? 'রাত ৮টা – ১০টা' : SLOTS[s]}</span><span class="pill">${esc(x.p)}</span></span>
-        ${tag ? `<span class="bk">${tag}</span>` : ''}<span class="tt">${esc(x.t)}</span>${x.gr ? `<span class="gl">গ্রামার: ${esc(x.gr.n)} · ১০টি শব্দ</span>` : ''}
-        ${steps ? `<span class="th"><b>ধাপগুলো দেখুন ›</b><span>${sd ? `${bn(sd)}/${bn(steps)} ধাপ শেষ` : esc(x.g || '')}</span></span>` : ''}
+      <button type="button" class="task" data-task="${x.id}">
+        <span class="time"><span>${ord(h + 1)} ঘণ্টা</span><span class="pill">${esc(x.p)}</span></span>
+        <span class="tt">${esc(x.t)}</span>${x.gr ? `<span class="gl">গ্রামার: ${esc(x.gr.n)} · ১০টি শব্দ</span>` : ''}
+        <span class="th"><b>ধাপগুলো দেখুন ›</b><span>${sd ? `${bn(sd)}/${bn(steps)} ধাপ শেষ` : esc(x.g || '')}</span></span>
       </button>
-      <button type="button" class="chk${on ? ' on' : ''}" data-chk="${id}" aria-pressed="${on}" aria-label="${esc(x.t)}: সম্পন্ন">${TICK}</button>
+      <button type="button" class="chk${on ? ' on' : ''}" data-chk="${x.id}" aria-pressed="${on}" aria-label="${ord(h + 1)} ঘণ্টা, ${esc(x.t)}: সম্পন্ন">${TICK}</button>
     </li>`;
 }
-function noteFor(d){
-  const S = SCHED[d], now = now_(), y = shift(d, -1);
-  if (today() < BEGIN && d === BEGIN) return ['পড়া শুরু আগামী ' + NAMES[weekday(BEGIN)] + ', ' + dm(BEGIN) + '।'];
-  if (S.dropped) return S.miss ? ['এ দিনের পড়া বাদ দিয়ে পরে তারিখমতো শুরু করেছেন।'] : null;
-  if (S.miss) return unlock === d ? ['যেগুলো সেদিন করেছিলেন, সেগুলোতে টিক দিন।']
-    : ['এ দিন একটিও টিক পড়েনি, তাই এ দিনের পড়া পরের দিনে চলে গেছে।', 'সেদিন পড়েছিলাম, টিক দিতে ভুলেছি', 'unlock'];
-  if (!S.back.size) return null;
-  const cls = base(d).isha.live, all = S.back.size === S.ids.length, flex = S.ids.some(id => S.back.has(id) && task(id, d).k !== 'fs');
-  const t = all ? 'আগের দিন একটিও টিক পড়েনি, তাই নতুন পড়া আসেনি। আগের দিনের পড়াই আবার এসেছে।'
-    : flex && cls ? 'আগের দিনের পড়া বাকি ছিল। আজ ক্রিয়েটিভ আইটির ক্লাস, তাই ক্লাসের পড়ার সাথে আগের দিনেরটাও এসেছে।'
-    : flex ? 'আগের দিনের পড়া বাকি ছিল, তাই সেটাও সাথে এসেছে।'
-    : 'ক্রিয়েটিভ আইটির আগের কাজ বাকি ছিল, তাই সেটাও সাথে এসেছে।';
-  return d === now ? [t, 'আগেরটা বাদ দিয়ে আজকের তারিখের পড়া দেখান', 'skip'] : [t];
-}
 function render(){
-  build();
-  const S = SCHED[day], now = today(), n = doneCount(day), all = S.ids.length, ws = weekStart(day), pc = Math.round(n * 100 / all);
-  // সপ্তাহ
-  $('wlab').innerHTML = `সপ্তাহ ${bn(Math.round((parse(ws) - parse(BEGIN)) / 6048e5) + 1)}${ws <= now && now <= shift(ws, 6) ? ' (চলছে)' : ''}<small>${dm(ws)} – ${dm(shift(ws, 6))}</small>`;
-  $('prevw').disabled = ws <= BEGIN;
-  $('nextw').disabled = shift(ws, 7) > LAST;
-  $('days').innerHTML = [0,1,2,3,4,5,6].map(i => {
-    const d = shift(ws, i), x = SCHED[d], miss = x.miss && !x.dropped;
-    const c = ['dbtn', d === day && 'on', d === now && 'today', base(d).isha.live && 'cls', isFull(d) && 'full', miss && 'miss'].filter(Boolean).join(' ');
-    return `<button type="button" class="${c}" data-day="${d}" aria-label="${NAMES[weekday(d)]} ${dm(d)}${miss ? ', পড়া হয়নি' : ''}"${d === day ? ' aria-current="date"' : ''}><small>${SHORT[weekday(d)]}</small><strong>${bn(parse(d).getDate())}</strong><span class="dot"></span></button>`;
-  }).join('');
-  // শিরোনাম
-  const e = engOf(day), note = noteFor(day), lay = layout(day);
-  $('title').textContent = `${NAMES[weekday(day)]}, ${dm(day)}`;
-  $('dno').textContent = e ? `পড়ার ${ord(numOf(e))} দিন, মোট ${bn(DATES.length)} দিন` : '';
-  $('badge').hidden = !base(day).isha.live;
+  const c = cur(), v = view, ts = DAYS[v], n = doneCount(v), all = ts.length, pc = Math.round(n * 100 / all);
+  $('next').innerHTML = c >= N ? '<b>পুরো রুটিন শেষ, আলহামদুলিল্লাহ!</b>' : `এখন চলছে: <b>${ord(c + 1)} দিন</b> · মোট ${bn(N)} দিন`;
+  $('dlab').innerHTML = `${ord(v + 1)} দিন<small>${v === c ? 'এখন চলছে' : 'শেষ হয়েছে'}</small>`;
+  $('prevd').disabled = v <= 0;
+  $('nextd').disabled = v >= Math.min(c, N - 1);
+  $('title').textContent = v === c ? 'এখনকার পড়া' : 'এই দিনের পড়া শেষ';
+  $('dno').textContent = v !== c ? '' : v + 1 < N
+    ? `${bn(all - n)}টা কাজ বাকি। ${bn(all)}টাই শেষ হলে তবে ${ord(v + 2)} দিন আসবে।`
+    : `${bn(all - n)}টা কাজ বাকি। এটাই শেষ দিন।`;
+  const note = v === c ? null : c < N ? [`এখন চলছে ${ord(c + 1)} দিন।`, `${ord(c + 1)} দিনে যান`, c] : ['পুরো রুটিন শেষ, আলহামদুলিল্লাহ!'];
   $('note').hidden = !note;
-  $('note').innerHTML = note ? esc(note[0]) + (note[1] ? `<button type="button" data-do="${note[2]}">${esc(note[1])}</button>` : '') : '';
-  $('ptxt').textContent = `${day === now ? 'আজ ' : ''}${bn(n)} / ${bn(all)} সম্পন্ন`;
+  $('note').innerHTML = note ? esc(note[0]) + (note[1] ? `<button type="button" data-go="${note[2]}">${esc(note[1])}</button>` : '') : '';
+  $('ptxt').textContent = `${bn(n)} / ${bn(all)} সম্পন্ন`;
   $('ppct').textContent = `${bn(pc)}%`;
   $('pbar').style.width = `${pc}%`;
-  // কাজ
-  $('tl').className = 'tl' + (S.miss && !S.dropped && unlock !== day ? ' off' : '');
-  $('tl').innerHTML = lay.main.map(id => row(id)).join('') + (lay.rest.length ? `<li class="sep">আরও বাকি আছে</li>` + lay.rest.map(id => row(id, true)).join('') : '');
-  renderMonth();
-  renderNext();
-  const words = DATES.flatMap(d => PLAN[d].fajr.w);
+  $('tl').innerHTML = ts.map(row).join('');
+  renderGrid();
+  const words = ENGS.flatMap(x => x.w);
   $('nbw').textContent = `${bn(words.length)}টি শব্দ, মুখস্থ ${bn(words.filter(w => STATE.known[w[0]]).length)}টি`;
-  $('nbg').textContent = `${bn(DATES.length)}টি পাঠ, অনুশীলনসহ`;
+  $('nbg').textContent = `${bn(ENGS.length)}টি পাঠ, অনুশীলনসহ`;
 }
-
-function renderMonth(){
-  const now = today();
-  let cells = [0,1,2,3,4,5,6].map(i => `<span>${SHORT[(weekday(BEGIN) + i) % 7]}</span>`).join(''), full = 0, miss = 0;
-  for (let d = BEGIN; d <= shift(weekStart(LASTPLAN), 6); d = shift(d, 1)) {
-    const S = SCHED[d], n = doneCount(d), f = isFull(d), m = S.miss && !S.dropped, off = d > LASTPLAN;
-    full += f; miss += m;
-    cells += `<button type="button" class="cell${f ? ' full' : m ? ' miss' : n ? ' part' : ''}${d === now ? ' today' : ''}" data-day="${d}" ${off ? 'disabled' : ''} aria-label="${dm(d)}, ${m ? 'পড়া হয়নি' : bn(n) + 'টা কাজ শেষ'}">${bn(parse(d).getDate())}</button>`;
-  }
-  $('grid').innerHTML = cells;
-  $('msub').textContent = `${dm(BEGIN)} – ${dm(LASTPLAN)} · ${bn(Object.keys(TICKED).length)}টা কাজ শেষ, ${bn(full)}টা দিন পুরো হয়েছে${miss ? `, ${bn(miss)} দিন পড়া হয়নি (লাল)` : ''}`;
+function renderGrid(){
+  const c = cur(), fin = Math.min(c, N);
+  $('grid').innerHTML = DAYS.map((ts, i) => {
+    const n = doneCount(i), f = n === ts.length, lock = i > c;
+    return `<button type="button" class="cell${f ? ' full' : n ? ' part' : ''}${i === c ? ' now' : ''}${i === view ? ' on' : ''}" data-day="${i}"${lock ? ' disabled' : ''}${i === view ? ' aria-current="true"' : ''} aria-label="${ord(i + 1)} দিন: ${lock ? 'এখনো আসেনি' : f ? 'শেষ' : `${bn(n)}টা কাজ শেষ`}">${bn(i + 1)}</button>`;
+  }).join('');
+  $('msub').textContent = `${bn(fin)} দিন শেষ, বাকি ${bn(N - fin)} দিন · সবুজ: শেষ · ঘেরা: এখন চলছে · ঝাপসা: এখনো আসেনি`;
 }
+const goDay = d => { view = Math.max(0, Math.min(d, cur(), N - 1)); render(); remember(); };
 
-function renderNext(){
-  const hour = new Date(Date.now() - NIGHT).getHours(), t = today();
-  const C = [['2026-12-17', 'AI-Powered Frontend Introduction'], ...DATES.filter(x => PLAN[x].isha.live).map(x => [x, PLAN[x].isha.t.replace('লাইভ ক্লাস: ', '')])];   // প্রথম ক্লাস পড়া শুরুর আগের রাতে
-  const [d, name] = C.find(([x]) => x > t || (x === t && hour < 19)) || [];
-  $('next').innerHTML = d ? `পরের লাইভ ক্লাস: <b>${d === t ? 'আজ' : d === shift(t, 1) ? 'কাল' : `${NAMES[weekday(d)]}, ${dm(d)}`} রাত ৮টা</b><br>${esc(name)}` : '';
-  $('next').hidden = !d;
+// টিক দেওয়া বা তোলা। দিন পুরো হলে পরের দিন খোলে; আগের দিনের টিক তুললে সেই দিনই আবার চলে।
+function setDone(id, on, byStep){
+  const before = cur();
+  if (on) STATE.done[id] = 1; else delete STATE.done[id];
+  save(); render();
+  const after = cur();
+  if (after > before) {
+    if (after >= N) toast('আলহামদুলিল্লাহ! পুরো রুটিন শেষ।');
+    else toast(`মাশাআল্লাহ! ${ord(before + 1)} দিন শেষ। এবার ${ord(after + 1)} দিন।`, `${ord(after + 1)} দিন দেখুন`, () => {
+      view = after;
+      if (open) closeSheet(); else { render(); $('top').scrollIntoView({block:'start'}); }
+    });
+  } else if (after < before) toast(`${ord(after + 1)} দিনের একটা কাজ বাকি হলো, তাই এখন আবার ${ord(after + 1)} দিনই চলবে।`);
+  else if (byStep) toast('সব ধাপ শেষ, মাশাআল্লাহ! রুটিনে টিক পড়েছে।');
 }
 
 // ───── কাজের ধাপ ─────
@@ -522,13 +378,13 @@ const isLatin = s => /^[\x00-\x7F…–—×]+$/.test(s);
 const PRN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>';
 const wordRow = w => `<button type="button" class="wd" data-say="${esc(w[0])}"><span><b>${esc(w[0])}</b><i>${esc(w[1])}</i></span><span class="mn">${esc(w[2])}</span><span class="ex">${esc(w[3])}</span></button>`;
 // ঝালাই: আগের দিনের ১০টি, ৩ দিন আগের ৫টি, ৭ দিন আগের ৫টি (যেগুলো মুখস্থ হয়ে গেছে, সেগুলো বাদ)
-function reviewOf(iso){
-  const at = DATES.indexOf(iso), take = (n, a, z) => ((PLAN[DATES[at - n]] || {fajr:{}}).fajr.w || []).slice(a, z).filter(w => !STATE.known[w[0]]);
+function reviewOf(e){
+  const take = (n, a, z) => ((ENGS[e - 1 - n] || {}).w || []).slice(a, z).filter(w => !STATE.known[w[0]]);
   return [['আগের দিনের', take(1, 0, 10)], ['৩ দিন আগের', take(3, 0, 5)], ['৭ দিন আগের', take(7, 5, 10)]].filter(x => x[1].length);
 }
-function reviewBlock(iso){
-  const r = reviewOf(iso);
-  if (!r.length) return `<p>আজ প্রথম দিন, তাই পুরনো শব্দ নেই। এই ৫ মিনিটে জোরে নিজের পরিচয় বলুন:</p><ul><li>My name is …</li><li>I live in …</li><li>I am learning …</li></ul>`;
+function reviewBlock(e){
+  const r = reviewOf(e);
+  if (!r.length) return `<p>এটা প্রথম দিন, তাই পুরনো শব্দ নেই। এই ৫ মিনিটে জোরে নিজের পরিচয় বলুন:</p><ul><li>My name is …</li><li>I live in …</li><li>I am learning …</li></ul>`;
   return `<p>অর্থ দেখে ইংরেজি শব্দটা বলুন, তারপর চাপ দিয়ে মিলিয়ে নিন।</p>` + r.map(([n, ws]) => `<h4 class="bday">${n}</h4><div class="words">${ws.map(w => `<button type="button" class="wd rvc" data-rv data-say="${esc(w[0])}"><span class="mn">${esc(w[2])}</span><span class="an"><i>${esc(w[1])}</i><b>${esc(w[0])}</b></span></button>`).join('')}</div>`).join('');
 }
 function grammarBlock(g){
@@ -540,9 +396,9 @@ function grammarBlock(g){
     <details><summary>উত্তর দেখুন</summary><div class="ab"><ol>${g.a.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div></details></div>`;
 }
 function block(b){
-  if (b.rv) return reviewBlock(open.d);
-  if (b.G) return grammarBlock(PLAN[open.d].fajr.gr);
-  if (b.W) return `<div class="words">${PLAN[open.d].fajr.w.map(wordRow).join('')}</div><div class="row2"><button type="button" class="pbtn" data-print="day">${PRN}এই ১০টি প্রিন্ট</button><button type="button" class="pbtn" data-print="week">${PRN}এ সপ্তাহের সব প্রিন্ট</button></div>`;
+  if (b.rv) return reviewBlock(open.x.e);
+  if (b.G) return grammarBlock(open.x.gr);
+  if (b.W) return `<div class="words">${open.x.w.map(wordRow).join('')}</div><div class="row2"><button type="button" class="pbtn" data-print="day">${PRN}এই ১০টি প্রিন্ট</button><button type="button" class="pbtn" data-print="week">${PRN}এ সপ্তাহের সব প্রিন্ট</button></div>`;
   if (typeof b === 'string') return `<p>${esc(b)}</p>`;
   if (b.c != null) return `<pre class="code" dir="ltr">${esc(b.c)}</pre>`;
   if (b.o != null) return `<div class="out"><b>যা দেখা যাবে</b>${esc(b.o)}</div>`;
@@ -558,10 +414,10 @@ function block(b){
 
 const sheet = $('sheet');
 function renderSheet(){
-  const x = task(open.id, open.on), done = stepsOf(open.id);
+  const x = open.x, done = stepsOf(open.id);
   sheet.innerHTML = `<div class="shead"><div class="wrap">
       <button type="button" class="sback" data-close aria-label="রুটিনে ফিরুন">‹</button>
-      <div><div class="sday">${NAMES[weekday(open.on)]}, ${dm(open.on)} · ${esc(x.p)}</div><h2>${esc(x.t)}</h2></div>
+      <div><div class="sday">${ord(open.d + 1)} দিন · ${ord(open.h + 1)} ঘণ্টা · ${esc(x.p)}</div><h2>${esc(x.t)}</h2></div>
     </div></div>
     <div class="sbody wrap">
       ${(x.u || []).map(u => `<a class="sopen" href="${esc(u[1])}" target="_blank" rel="noopener">${esc(u[0])} ↗</a>`).join('')}
@@ -572,10 +428,10 @@ function renderSheet(){
       </section>`).join('')}
     </div>`;
 }
-function openSheet(id, on, place){
-  const x = task(id, on), [d, s] = cut(id);
-  if (!x || !x.s) return;
-  open = {id, d, s, on};
+function openSheet(id, place){
+  const t = TASK[id];
+  if (!t || t.d > cur()) return;
+  open = {id, ...t};
   renderSheet();
   sheet.hidden = false;
   document.body.style.overflow = 'hidden';
@@ -611,7 +467,7 @@ function goTo(p){
   const el = sheet.querySelector(`.step[data-i="${p.i}"]`);
   if (el) sheet.scrollTop = el.offsetTop + p.f * el.offsetHeight - sheet.querySelector('.shead').offsetHeight;
 }
-function remember(){ store.set('routine-2-place', open ? {id:open.id, on:open.on, ...where()} : {}); }
+function remember(){ store.set('routine-3-place', open ? {id:open.id, ...where()} : {}); }
 let rt = 0;
 sheet.addEventListener('scroll', () => { clearTimeout(rt); rt = setTimeout(() => { if (open) remember(); }, 200); }, {passive:true});
 addEventListener('pagehide', () => { if (open) remember(); });
@@ -646,15 +502,17 @@ function quiet(){ if (synth) synth.cancel(); }
 if (synth) { synth.getVoices(); synth.onvoiceschanged = () => {}; }
 
 // ───── শব্দের খাতা ও গ্রামারের পাতা ─────
-const weeks = () => [...new Set(DATES.map(d => weekStart(dayOf(d))))];
-const inWeek = w => DATES.filter(d => weekStart(dayOf(d)) === w);
-const span = ds => ds.length === 1 ? dm(dayOf(ds[0])) : `${dm(dayOf(ds[0]))} – ${dm(dayOf(ds[ds.length - 1]))}`;
-const nameOf = d => `${ord(numOf(d))} দিন · ${NAMES[weekday(dayOf(d))]}, ${dm(dayOf(d))}`;
-let book = null;                 // {tab:'w'|'g', scope, hide}
-function scopeDates(v){ return v === 'all' ? DATES : v[0] === 'd' ? [v.slice(1)] : inWeek(v.slice(1)); }
+const dayNo = x => TASK[x.id].d + 1;
+const nameOf = x => `${ord(dayNo(x))} দিন`;
+const span = xs => xs.length === 1 ? nameOf(xs[0]) : `${ord(dayNo(xs[0]))}–${ord(dayNo(xs[xs.length - 1]))} দিন`;
+const WEEKS = ENGS.reduce((a, x, i) => { (a[Math.floor(i / 7)] = a[Math.floor(i / 7)] || []).push(x); return a; }, []);   // ৭ দিন করে
+const weekOf = x => WEEKS[Math.floor(ENGS.indexOf(x) / 7)];
+let book = null;                 // {tab:'w'|'g', scope, i, hide}
+function scopeList(v){ return v === 'all' ? ENGS : v[0] === 'd' ? [ENGS[+v.slice(1)]] : WEEKS[+v.slice(1)]; }
 function openBook(tab){
-  const d = engOf(day) || engOf(now_()) || END;
-  book = {tab, scope:'w' + weekStart(dayOf(d)), d, hide:false};
+  const pick = d => d < N ? DAYS[d].find(x => x.k === 'en') : null;
+  const x = pick(view) || pick(Math.min(cur(), N - 1)) || ENGS[ENGS.length - 1], i = ENGS.indexOf(x);
+  book = {tab, scope:'w' + Math.floor(i / 7), i, hide:false};
   renderBook();
   $('book').hidden = false; $('book').scrollTop = 0;
   document.body.style.overflow = 'hidden';
@@ -662,20 +520,20 @@ function openBook(tab){
 }
 function hideBook(){ quiet(); book = null; $('book').hidden = true; $('book').innerHTML = ''; document.body.style.overflow = ''; render(); }
 function renderBook(){
-  const ds = scopeDates(book.scope), w = book.tab === 'w';
+  const xs = scopeList(book.scope), w = book.tab === 'w';
   const opt = (v, t) => `<option value="${v}"${v === book.scope ? ' selected' : ''}>${t}</option>`;
-  const ws = ds.flatMap(d => PLAN[d].fajr.w), kn = ws.filter(x => STATE.known[x[0]]).length;
+  const ws = xs.flatMap(x => x.w), kn = ws.filter(x => STATE.known[x[0]]).length;
   $('book').innerHTML = `<div class="shead"><div class="wrap"><button type="button" class="sback" data-close aria-label="রুটিনে ফিরুন">‹</button>
-      <div><div class="sday">English-এর খাতা</div><h2>${w ? `${bn(ws.length)}টি শব্দ, মুখস্থ ${bn(kn)}টি` : `${bn(ds.length)}টি গ্রামার`}</h2></div></div></div>
+      <div><div class="sday">English-এর খাতা</div><h2>${w ? `${bn(ws.length)}টি শব্দ, মুখস্থ ${bn(kn)}টি` : `${bn(xs.length)}টি গ্রামার`}</h2></div></div></div>
     <div class="sbody wrap${book.hide ? ' hide' : ''}">
       <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="w" aria-selected="${w}">শব্দ</button><button type="button" role="tab" data-tab="g" aria-selected="${!w}">গ্রামার</button></div>
-      <div class="ctl"><select id="scope" aria-label="কোন অংশ">${opt('d' + book.d, `${ord(numOf(book.d))} দিন (${dm(dayOf(book.d))})`)}${weeks().map((x, i) => opt('w' + x, `সপ্তাহ ${bn(i + 1)} (${span(inWeek(x))})`)).join('')}${opt('all', 'পুরো মাস')}</select>
+      <div class="ctl"><select id="scope" aria-label="কোন অংশ">${opt('d' + book.i, nameOf(ENGS[book.i]))}${WEEKS.map((g, k) => opt('w' + k, `সপ্তাহ ${bn(k + 1)} (${span(g)})`)).join('')}${opt('all', 'সব দিন')}</select>
         ${w ? `<button type="button" class="pbtn" data-hide aria-pressed="${book.hide}">${book.hide ? 'অর্থ দেখান' : 'অর্থ ঢাকুন'}</button>` : ''}
         <button type="button" class="pbtn" data-print="book">${PRN}প্রিন্ট${w && kn ? ' (মুখস্থ বাদে)' : ''}</button></div>
       ${w ? `<p class="hint">${book.hide ? 'শব্দ দেখে অর্থ বলুন, তারপর চাপ দিয়ে মিলান।' : 'শব্দে চাপ দিলে উচ্চারণ শোনা যাবে।'} মুখস্থ হলে পাশের ঘরে টিক দিন।</p>` : ''}
-      ${ds.map(d => `<h3 class="bday">${nameOf(d)}${w ? '' : ' · ' + esc(PLAN[d].fajr.gr.n)}</h3>` + (w
-        ? `<div class="words">${PLAN[d].fajr.w.map(x => `<div class="bw">${wordRow(x)}<button type="button" class="kn${STATE.known[x[0]] ? ' on' : ''}" data-known="${esc(x[0])}" aria-pressed="${!!STATE.known[x[0]]}" aria-label="${esc(x[0])}: মুখস্থ">${TICK}</button></div>`).join('')}</div>`
-        : `<section class="step"><div class="sc">${grammarBlock(PLAN[d].fajr.gr)}</div></section>`)).join('')}
+      ${xs.map(x => `<h3 class="bday">${nameOf(x)}${w ? '' : ' · ' + esc(x.gr.n)}</h3>` + (w
+        ? `<div class="words">${x.w.map(y => `<div class="bw">${wordRow(y)}<button type="button" class="kn${STATE.known[y[0]] ? ' on' : ''}" data-known="${esc(y[0])}" aria-pressed="${!!STATE.known[y[0]]}" aria-label="${esc(y[0])}: মুখস্থ">${TICK}</button></div>`).join('')}</div>`
+        : `<section class="step"><div class="sc">${grammarBlock(x.gr)}</div></section>`)).join('')}
     </div>`;
 }
 function printDoc(html){
@@ -683,23 +541,23 @@ function printDoc(html){
   const go = () => setTimeout(() => { try { window.print(); } catch(e) { toast('এই অ্যাপে প্রিন্ট হয় না। পেজটা Chrome-এ খুলে প্রিন্ট দিন।'); } }, 60);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
 }
-function printWords(ds, skipKnown){
-  const days = ds.map(d => [d, PLAN[d].fajr.w.filter(w => !skipKnown || !STATE.known[w[0]])]).filter(x => x[1].length);
+function printWords(xs, skipKnown){
+  const days = xs.map(x => [x, x.w.filter(w => !skipKnown || !STATE.known[w[0]])]).filter(x => x[1].length);
   if (!days.length) { toast('এই অংশের সব শব্দ মুখস্থ, মাশাআল্লাহ! প্রিন্ট করার কিছু নেই।'); return; }
   printDoc(`<h1>শব্দের খাতা · ${span(days.map(x => x[0]))}</h1>
     <p class="tip">অর্থের কলাম কাগজ দিয়ে ঢেকে শব্দ দেখে অর্থ বলুন। ১, ৩, ৭ আর ১৫ দিন পরে আবার পারলে পাশের ঘরে টিক দিন।</p>` +
-    days.map(([d, ws]) => { const g = PLAN[d].fajr.gr; return `<section><h2>${ord(numOf(d))} দিন <small>· ${NAMES[weekday(dayOf(d))]}, ${dm(dayOf(d))} · ${esc(PLAN[d].fajr.t)}</small></h2>
+    days.map(([x, ws]) => { const g = x.gr; return `<section><h2>${nameOf(x)} <small>· ${esc(x.t)}</small></h2>
       <table><thead><tr><th class="c0">#</th><th class="c1">শব্দ</th><th>উদাহরণ</th><th class="c4">অর্থ</th><th class="cb">১</th><th class="cb">৩</th><th class="cb">৭</th><th class="cb">১৫</th></tr></thead>
       <tbody>${ws.map((w, i) => `<tr><td class="c0">${bn(i + 1)}</td><td><b>${esc(w[0])}</b><i>${esc(w[1])}</i></td><td>${esc(w[3])}</td><td>${esc(w[2])}</td><td></td><td></td><td></td><td></td></tr>`).join('')}</tbody></table>
       <div class="gbox"><b>গ্রামার: ${esc(g.n)}</b> · ${esc(g.p)}<br>ভুল: ${esc(g.m[0][0])} → ঠিক: ${esc(g.m[0][1])}</div></section>`; }).join(''));
 }
-function printGrammar(ds){
-  printDoc(`<h1>গ্রামার · ${span(ds)}</h1><p class="tip">নিয়ম পড়ুন, তারপর দাগের উপর ইংরেজিতে লিখুন। উত্তর শেষ পাতায়।</p>` +
-    ds.map(d => { const g = PLAN[d].fajr.gr; return `<section class="les"><h2>${esc(g.n)} <small>· ${ord(numOf(d))} দিন, ${dm(dayOf(d))}</small></h2>
-      <ul>${g.r.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p><b>${esc(g.p)}</b></p>
+function printGrammar(xs){
+  printDoc(`<h1>গ্রামার · ${span(xs)}</h1><p class="tip">নিয়ম পড়ুন, তারপর দাগের উপর ইংরেজিতে লিখুন। উত্তর শেষ পাতায়।</p>` +
+    xs.map(x => { const g = x.gr; return `<section class="les"><h2>${esc(g.n)} <small>· ${nameOf(x)}</small></h2>
+      <ul>${g.r.map(y => `<li>${esc(y)}</li>`).join('')}</ul><p><b>${esc(g.p)}</b></p>
       <p>উদাহরণ: ${g.x.map(esc).join(' · ')}</p>${g.m.map(m => `<p>ভুল: ${esc(m[0])} → ঠিক: <b>${esc(m[1])}</b></p>`).join('')}
-      <ol>${g.q.map(x => `<li>${esc(x)}<span class="ln"></span></li>`).join('')}</ol></section>`; }).join('') +
-    `<div class="answers"><h1>উত্তর</h1>${ds.map(d => { const g = PLAN[d].fajr.gr; return `<p><b>${esc(g.n)}</b> (${ord(numOf(d))} দিন): ${g.a.map((x, i) => `${bn(i + 1)}. ${esc(x)}`).join(' &nbsp; ')}</p>`; }).join('')}</div>`);
+      <ol>${g.q.map(y => `<li>${esc(y)}<span class="ln"></span></li>`).join('')}</ol></section>`; }).join('') +
+    `<div class="answers"><h1>উত্তর</h1>${xs.map(x => { const g = x.gr; return `<p><b>${esc(g.n)}</b> (${nameOf(x)}): ${g.a.map((y, i) => `${bn(i + 1)}. ${esc(y)}`).join(' &nbsp; ')}</p>`; }).join('')}</div>`);
 }
 $('book').addEventListener('change', e => { if (e.target.id === 'scope') { book.scope = e.target.value; renderBook(); $('book').scrollTop = 0; } });
 
@@ -708,22 +566,10 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button, a');
   if (!b) return;
   const d = b.dataset;
-  if (d.day) { day = d.day; unlock = null; render(); remember(); if (b.classList.contains('cell')) $('days').scrollIntoView({block:'start'}); return; }
-  if (d.task) return openSheet(d.task, holder(d.task, day));
-  if (d.do === 'unlock') { unlock = day; render(); return; }
-  if (d.do === 'skip') {
-    const old = JSON.stringify(STATE), n = now_();
-    STATE.from = n; delete STATE.shown[n]; save(); build();
-    if (STATE.log[n] || STATE.act[n]) { STATE.shown[n] = SCHED[n].ids.slice(); save(); }
-    render();
-    toast('আজকের তারিখের পড়া দেখাচ্ছে।', 'ফিরিয়ে নিন', () => { Object.assign(STATE, JSON.parse(old)); save(); render(); });
-    return;
-  }
-  if (d.chk) {
-    const on = !done(d.chk), h = holder(d.chk, day);
-    if (on && h !== day && day < now_()) { toast(`এ কাজ এখন ${dm(h)}-এর পাতায় আছে।`, 'সেখানে যান', () => { day = h; render(); }); return; }
-    mark('log', d.chk, on, day); render(); return;
-  }
+  if (d.day != null) { goDay(+d.day); if (b.classList.contains('cell')) $('top').scrollIntoView({block:'start'}); return; }
+  if (d.go != null) { goDay(+d.go); return; }
+  if (d.task) return openSheet(d.task);
+  if (d.chk) return setDone(d.chk, !done(d.chk));
   if ('close' in d) return closeSheet();
   if (d.book) return openBook(d.book);
   if (d.tab) { book.tab = d.tab; renderBook(); $('book').scrollTop = 0; return; }
@@ -733,20 +579,17 @@ document.addEventListener('click', e => {
     save(); const on = !!STATE.known[d.known]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); return;
   }
   if (d.print) {
-    if (d.print === 'day') return printWords([open.d]);
-    if (d.print === 'week') return printWords(inWeek(weekStart(dayOf(open.d))));
-    return book.tab === 'w' ? printWords(scopeDates(book.scope), true) : printGrammar(scopeDates(book.scope));
+    if (d.print === 'day') return printWords([open.x]);
+    if (d.print === 'week') return printWords(weekOf(open.x));
+    return book.tab === 'w' ? printWords(scopeList(book.scope), true) : printGrammar(scopeList(book.scope));
   }
   if ('rv' in d || (book && book.hide && b.classList.contains('wd'))) b.classList.toggle('show');
   if (d.step != null) {
     const l = stepsOf(open.id).slice(), n = +d.step, i = l.indexOf(n);
     if (i >= 0) l.splice(i, 1); else l.push(n);
-    STATE.steps[open.id] = l.sort((a, z) => a - z);
-    mark('act', open.id, l.length > 0, open.on);
-    if (l.length === task(open.id, open.on).s.length && !done(open.id)) {
-      mark('log', open.id, true, open.on);
-      toast('সব ধাপ শেষ, মাশাআল্লাহ! রুটিনে টিক পড়েছে।');
-    }
+    if (l.length) STATE.steps[open.id] = l.sort((a, z) => a - z); else delete STATE.steps[open.id];
+    save();
+    if (l.length === open.x.s.length && !done(open.id)) setDone(open.id, true, true);
     const on = l.includes(n), sec = b.closest('.step');
     sec.classList.toggle('done', on); b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', on); b.innerHTML = stepLabel(on);
@@ -757,34 +600,21 @@ document.addEventListener('click', e => {
   if ('stop' in d) return quiet();
   if (d.say) { if (('rv' in d || (book && book.hide)) && !b.classList.contains('show')) return; if (isLatin(d.say) || d.who) speak([{x:d.say, b:d.who === 'B'}], 0.85); return; }
 });
-$('prevw').onclick = () => { day = clampDate(shift(day, -7)); unlock = null; render(); remember(); };
-$('nextw').onclick = () => { day = clampDate(shift(day, 7)); unlock = null; render(); remember(); };
+$('prevd').onclick = () => goDay(view - 1);
+$('nextd').onclick = () => goDay(view + 1);
 
-// ───── শুরু ─────
+// ───── শুরু: এখন যে দিন চলছে, আর অর্ধেক পড়া কাজ থাকলে সেখান থেকে ─────
 (function start(){
-  const p = store.get('routine-2-place'), now = now_();
+  const p = store.get('routine-3-place'), t = p && p.id && TASK[p.id];
   try { if (history.state && history.state.sheet) history.replaceState(null, ''); } catch(e) {}
-  const x = p && p.id && task(p.id, p.on);
-  // কাজটা আজকের পাতায় থাকলে আজকের হিসাবে, নইলে যে দিন খোলা ছিল সে দিনের
-  const on = !x || !x.s || done(p.id) || stepsOf(p.id).length >= x.s.length ? null
-    : SCHED[now].ids.includes(p.id) ? now : SCHED[p.on] && !SCHED[p.on].miss && SCHED[p.on].ids.includes(p.id) ? p.on : null;
-  if (on) {
-    day = on;
+  if (t && t.d <= cur() && !done(p.id) && stepsOf(p.id).length < t.x.s.length) {
+    view = t.d;
     render();
-    openSheet(p.id, on, p);
+    openSheet(p.id, p);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (open && open.id === p.id) goTo(p); });
-    const go = () => { day = now; if (open) closeSheet(); else render(); };
-    if (on !== now) toast('আগের জায়গা থেকে শুরু হলো।', 'আজকের রুটিন', go); else toast('যেখানে থেমেছিলেন, সেখান থেকে শুরু হলো।');
+    toast('যেখানে থেমেছিলেন, সেখান থেকে শুরু হলো।');
   } else render();
 })();
-// দিন পার হলে নতুন দিন দেখাবে; খোলা কাজটা আজকের পাতায় সরে এলে সেটাও আজকের হবে
-let last = today();
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden || today() === last) return;
-  last = today(); build();
-  if (open) { const n = now_(); if (SCHED[open.on].miss && SCHED[n].ids.includes(open.id)) { const at = where(); open.on = n; day = n; renderSheet(); goTo(at); remember(); } }
-  else if (!book) { day = now_(); unlock = null; render(); }
-});
 </script>
 </body>
 </html>
